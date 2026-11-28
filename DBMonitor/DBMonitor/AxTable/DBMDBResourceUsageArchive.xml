@@ -10,7 +10,7 @@ public class DBMDBResourceUsageArchive extends common
 ]]></Declaration>
 		<Methods />
 	</SourceCode>
-	<Label>@DBMLockMonitor:DBResourceUsageArchive</Label>
+	<Label>@DBMonitor:DBResourceUsageArchive</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -46,7 +46,7 @@ public class DBMDBResourceUsageArchive extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>DBResources</Name>
-			<Label>@DBMLockMonitor:OurDBUsage</Label>
+			<Label>@DBMonitor:OurDBUsage</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>CPUPercentAvg</DataField>
@@ -109,7 +109,7 @@ public class DBMDBResourceUsageArchive extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>TimeStamp</Name>
-			<Label>@DBMLockMonitor:Timestamp</Label>
+			<Label>@DBMonitor:Timestamp</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>timeStamp</DataField>
@@ -118,7 +118,7 @@ public class DBMDBResourceUsageArchive extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>InstanceResources</Name>
-			<Label>@DBMLockMonitor:InstanceUsage</Label>
+			<Label>@DBMonitor:InstanceUsage</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>instanceCpuPercentAvg</DataField>
@@ -153,168 +153,168 @@ public class DBMDBResourceUsageArchive extends common
 			<Name>CPUPercentAvg</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CPUPercentAvgLabel</Label>
+			<Label>@DBMonitor:CPUPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>CPUPercentMin</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CPUPercentMinLabel</Label>
+			<Label>@DBMonitor:CPUPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>CPUPercentMax</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CPUPercentMaxLabel</Label>
+			<Label>@DBMonitor:CPUPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentAvg</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:DataIoPercentAvgLabel</Label>
+			<Label>@DBMonitor:DataIoPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentMin</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:DataIoPercentMinLabel</Label>
+			<Label>@DBMonitor:DataIoPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentMax</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:DataIoPercentMaxLabel</Label>
+			<Label>@DBMonitor:DataIoPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentAvg</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:LogWritePercentAvgLabel</Label>
+			<Label>@DBMonitor:LogWritePercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentMin</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:LogWritePercentMinLabel</Label>
+			<Label>@DBMonitor:LogWritePercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentMax</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:LogWritePercentMaxLabel</Label>
+			<Label>@DBMonitor:LogWritePercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentAvg</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MemoryPercentAvgLabel</Label>
+			<Label>@DBMonitor:MemoryPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentMin</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MemoryPercentMinLabel</Label>
+			<Label>@DBMonitor:MemoryPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentMax</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MemoryPercentMaxLabel</Label>
+			<Label>@DBMonitor:MemoryPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentAvg</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxWorkerPercentAvgLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentMin</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxWorkerPercentMinLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentMax</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxWorkerPercentMaxLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentAvg</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxSessionPercentAvgLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentMin</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxSessionPercentMinLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentMax</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:MaxSessionPercentMaxLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentAvg</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceCPUPercentAvgLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentMin</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceCPUPercentMinLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentMax</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceCPUPercentMaxLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentAvg</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentAvgLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentMin</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentMinLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentMax</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentMaxLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">

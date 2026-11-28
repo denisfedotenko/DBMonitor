@@ -8,7 +8,9 @@
 			<FormControl xmlns=""
 				i:type="AxFormTabPageControl">
 				<Name>DBMLockMonitorTab</Name>
+				<Enabled>No</Enabled>
 				<Type>TabPage</Type>
+				<Visible>No</Visible>
 				<FormControlExtension
 					i:nil="true" />
 				<Controls>
@@ -30,7 +32,7 @@
 								<FormControlExtension
 									i:nil="true" />
 								<Style>MainInstruction</Style>
-								<Text>@DBMLockMonitor:LockMonitoringJobOptions</Text>
+								<Text>@DBMonitor:LockMonitoringJobOptions</Text>
 							</AxFormControl>
 						</Controls>
 						<AllowUserSetup>No</AllowUserSetup>
@@ -98,7 +100,7 @@
 						<Style>FastTabs</Style>
 					</AxFormControl>
 				</Controls>
-				<Caption>@DBMLockMonitor:LockMonitor</Caption>
+				<Caption>@DBMonitor:LockMonitor</Caption>
 			</FormControl>
 			<Parent>Tab</Parent>
 		</AxFormExtensionControl>
@@ -107,7 +109,9 @@
 			<FormControl xmlns=""
 				i:type="AxFormTabPageControl">
 				<Name>DBMDBResMonitorTab</Name>
+				<Enabled>No</Enabled>
 				<Type>TabPage</Type>
+				<Visible>No</Visible>
 				<FormControlExtension
 					i:nil="true" />
 				<Controls>
@@ -129,7 +133,7 @@
 								<FormControlExtension
 									i:nil="true" />
 								<Style>MainInstruction</Style>
-								<Text>@DBMLockMonitor:DBResourceusagemonitoringoptions</Text>
+								<Text>@DBMonitor:DBResourceusagemonitoringoptions</Text>
 							</AxFormControl>
 						</Controls>
 						<AllowUserSetup>No</AllowUserSetup>
@@ -206,7 +210,7 @@
 						<Style>FastTabs</Style>
 					</AxFormControl>
 				</Controls>
-				<Caption>@DBMLockMonitor:DBResourceUsageMonitor</Caption>
+				<Caption>@DBMonitor:DBResourceUsageMonitor</Caption>
 			</FormControl>
 			<Parent>Tab</Parent>
 		</AxFormExtensionControl>

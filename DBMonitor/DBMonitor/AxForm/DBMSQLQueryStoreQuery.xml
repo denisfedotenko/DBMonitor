@@ -82,42 +82,43 @@ public class DBMSQLQueryStoreQuery extends FormRun
 			<Method>
 				<Name>setSummaryFieldsVisible</Name>
 				<Source><![CDATA[
-	private void setSummaryFieldsVisible(boolean _visible)
-	{
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindDuration)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileDuration)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileMemoryKb)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeDuration)).visible(_visible);
 
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, CountExecutions)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalDuration)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogicalIoWrites)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalRowcount)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalNumPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalClrTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalDop)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogBytesUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalQueryMaxUsedMemory)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalTempdbSpaceUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgClrTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgDop)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgDuration)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogBytesUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogicalIoWrites)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgNumPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgQueryMaxUsedMemory)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgRowcount)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgTempdbSpaceUsed)).visible(_visible);
-	}
+    private void setSummaryFieldsVisible(boolean _visible)
+    {
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindCpuTime)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindDuration)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileDuration)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileMemoryKb)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeCpuTime)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeDuration)).visible(_visible);
 
+        TableId summaryTableId = DBMSQLQueryStoreExtSummary_ds.table();
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(CountExecutions))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalDuration))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalCpuTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogicalIoWrites))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalRowcount))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalNumPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalClrTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalDop))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogBytesUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalQueryMaxUsedMemory))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalTempdbSpaceUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgClrTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgCpuTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgDop))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgDuration))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogBytesUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogicalIoWrites))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgNumPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgQueryMaxUsedMemory))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgRowcount))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgTempdbSpaceUsed))).visible(_visible);
+    }
 ]]></Source>
 			</Method>
 			<Method>
@@ -172,6 +173,94 @@ public class DBMSQLQueryStoreQuery extends FormRun
         }
     }
 
+]]></Source>
+			</Method>
+			<Method>
+				<Name>refreshQueryRanges</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Re-initializes cached query ranges on <c>DBMSQLQueryStoreExt</c> after <c>SysQuery::unpackRangeAndSortorder</c> recreates them.
+    /// </summary>
+    /// <param name="_query">
+    /// The form data source query.
+    /// </param>
+    public void refreshQueryRanges(Query _query)
+    {
+        if (!_query)
+        {
+            return;
+        }
+
+        QueryBuildDataSource qbdsQuery = _query.dataSourceTable(tableNum(DBMSQLQueryStoreQueryExt));
+        if (qbdsQuery)
+        {
+            qbrQueryId = SysQuery::findOrCreateRange(qbdsQuery, fieldNum(DBMSQLQueryStoreQueryExt, QueryId));
+        }
+
+        QueryBuildDataSource qbdsInterval = _query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+        if (qbdsInterval)
+        {
+            qbrQueryStart = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, StartTime));
+            qbrQueryEnd = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, EndTime));
+        }
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>refreshPlanRanges</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Re-initializes cached query ranges on <c>DBMSQLQueryStorePlanExt</c>.
+    /// </summary>
+    /// <param name="_query">
+    /// The form data source query.
+    /// </param>
+    public void refreshPlanRanges(Query _query)
+    {
+        if (!_query)
+        {
+            return;
+        }
+
+        QueryBuildDataSource qbdsPlan = _query.dataSourceTable(tableNum(DBMSQLQueryStorePlanExt));
+        if (qbdsPlan)
+        {
+            qbrQueryPlanId = SysQuery::findOrCreateRange(qbdsPlan, fieldNum(DBMSQLQueryStorePlanExt, PlanId));
+        }
+
+        QueryBuildDataSource qbdsInterval = _query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+        if (qbdsInterval)
+        {
+            qbrPlanStart = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, StartTime));
+            qbrPlanEnd = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, EndTime));
+        }
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>refreshPeriodSummary</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Populates the period-scoped summary TempDB table when Show summaries is enabled and bound to <c>DBMSQLQueryStorePeriodSummaryTmp</c>.
+    /// </summary>
+    public void refreshPeriodSummary()
+    {
+        if (ShowSummaries.value()
+            && DBMSQLQueryStoreExtSummary_ds.table() == tableNum(DBMSQLQueryStorePeriodSummaryTmp))
+        {
+            DBMSQLQueryStorePeriodSummaryTmp summaryTmp;
+            DBMSQLQueryStorePeriodSummaryTmp::populateForPeriod(
+                summaryTmp,
+                filterFrom.dateTimeValue(),
+                filterTo.dateTimeValue());
+
+            Common summaryCursor = DBMSQLQueryStoreExtSummary_ds.cursor();
+            summaryCursor.linkPhysicalTableInstance(summaryTmp);
+        }
+    }
 ]]></Source>
 			</Method>
 		</Methods>

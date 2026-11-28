@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsTotalRows</Name>
-	<Label>@DBMSQLStats:TotalRows</Label>
-	<HelpText>@DBMSQLStats:TotalRowsHelp</HelpText>
+	<Label>@DBMonitor:TotalRows</Label>
+	<HelpText>@DBMonitor:TotalRowsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

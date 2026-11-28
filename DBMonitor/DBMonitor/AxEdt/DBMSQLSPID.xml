@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt">
 	<Name>DBMSQLSPID</Name>
-	<Label>@DBMLockMonitor:SPID</Label>
+	<Label>@DBMonitor:SPID</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

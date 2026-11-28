@@ -3,8 +3,8 @@
 	i:type="AxEdtReal">
 	<Name>DBMSQLInstanceCPUPercent</Name>
 	<Extends>Percent</Extends>
-	<HelpText>@DBMLockMonitor:InstanceCPUPercentHelp</HelpText>
-	<Label>@DBMLockMonitor:InstanceCPUPercentLabel</Label>
+	<HelpText>@DBMonitor:InstanceCPUPercentHelp</HelpText>
+	<Label>@DBMonitor:InstanceCPUPercentLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMaxColumnstoreSegmentReads</Name>
-	<Label>@DBMSQLStats:MaxColumnstoreSegmentReads</Label>
-	<HelpText>@DBMSQLStats:MaxColumnstoreSegmentReadsHelp</HelpText>
+	<Label>@DBMonitor:MaxColumnstoreSegmentReads</Label>
+	<HelpText>@DBMonitor:MaxColumnstoreSegmentReadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

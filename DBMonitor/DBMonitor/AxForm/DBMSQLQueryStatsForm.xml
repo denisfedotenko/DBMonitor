@@ -72,6 +72,37 @@ public class DBMSQLQueryStatsForm extends FormRun
 
 ]]></Source>
 			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Applies caller query hash filter when opened as a drilldown from another DBMonitor form.
+    /// </summary>
+    public void init()
+    {
+        DBMSQLStatsQueryHash callerQueryHash;
+        if (element.args().caller()
+            && element.args().caller() is FormRun)
+        {
+            FormRun callerForm = element.args().caller() as FormRun;
+            if (formHasMethod(callerForm, identifierStr(getQueryHash)))
+            {
+                Object callerObj = callerForm;
+                callerQueryHash = callerObj.getQueryHash();
+            }
+        }
+
+        super();
+
+        if (callerQueryHash)
+        {
+            QueryBuildDataSource qbds = DBMSQLQueryStats_ds.queryBuildDataSource();
+            SysQuery::findOrCreateRange(qbds, fieldNum(DBMSQLQueryStats, QueryHash)).value(queryValue(callerQueryHash));
+        }
+    }
+]]></Source>
+			</Method>
 		</Methods>
 		<DataSources xmlns="">
 			<DataSource>

@@ -11,7 +11,7 @@ public class DBMDBResourceUsageArchiveStaging extends common
 		<Methods />
 	</SourceCode>
 	<DeveloperDocumentation>@DMF:StagingDeveloperDocumentation</DeveloperDocumentation>
-	<Label>@DBMLockMonitor:DBResourceUsageArchive</Label>
+	<Label>@DBMonitor:DBResourceUsageArchive</Label>
 	<TableGroup>Staging</TableGroup>
 	<TitleField1>CPUPercentAvg</TitleField1>
 	<TitleField2>memoryUsagePercentAvg</TitleField2>
@@ -110,168 +110,168 @@ public class DBMDBResourceUsageArchiveStaging extends common
 			<Name>CPUPercentAvg</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CPUPercentAvgLabel</Label>
+			<Label>@DBMonitor:CPUPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>CPUPercentMin</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CPUPercentMinLabel</Label>
+			<Label>@DBMonitor:CPUPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>CPUPercentMax</Name>
 			<ExtendedDataType>DBMSQLCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CPUPercentMaxLabel</Label>
+			<Label>@DBMonitor:CPUPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentAvg</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:DataIoPercentAvgLabel</Label>
+			<Label>@DBMonitor:DataIoPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentMin</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:DataIoPercentMinLabel</Label>
+			<Label>@DBMonitor:DataIoPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>dataIOPercentMax</Name>
 			<ExtendedDataType>DBMSQLDataIoPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:DataIoPercentMaxLabel</Label>
+			<Label>@DBMonitor:DataIoPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentAvg</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:LogWritePercentAvgLabel</Label>
+			<Label>@DBMonitor:LogWritePercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentMin</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:LogWritePercentMinLabel</Label>
+			<Label>@DBMonitor:LogWritePercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>logWritePercentMax</Name>
 			<ExtendedDataType>DBMSQLLogWritePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:LogWritePercentMaxLabel</Label>
+			<Label>@DBMonitor:LogWritePercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentAvg</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MemoryPercentAvgLabel</Label>
+			<Label>@DBMonitor:MemoryPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentMin</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MemoryPercentMinLabel</Label>
+			<Label>@DBMonitor:MemoryPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>memoryUsagePercentMax</Name>
 			<ExtendedDataType>DBMSQLMemoryUsagePercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MemoryPercentMaxLabel</Label>
+			<Label>@DBMonitor:MemoryPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentAvg</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxWorkerPercentAvgLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentMin</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxWorkerPercentMinLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxWorkerPercentMax</Name>
 			<ExtendedDataType>DBMSQLMaxWorkerPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxWorkerPercentMaxLabel</Label>
+			<Label>@DBMonitor:MaxWorkerPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentAvg</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxSessionPercentAvgLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentMin</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxSessionPercentMinLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>maxSessionPercentMax</Name>
 			<ExtendedDataType>DBMSQLMaxSessionPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:MaxSessionPercentMaxLabel</Label>
+			<Label>@DBMonitor:MaxSessionPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentAvg</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceCPUPercentAvgLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentMin</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceCPUPercentMinLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceCpuPercentMax</Name>
 			<ExtendedDataType>DBMSQLInstanceCPUPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceCPUPercentMaxLabel</Label>
+			<Label>@DBMonitor:InstanceCPUPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentAvg</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentAvgLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentAvgLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentMin</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentMinLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentMinLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldReal">
 			<Name>instanceMemoryPercentMax</Name>
 			<ExtendedDataType>DBMSQLInstanceMemoryPercent</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:InstanceMemoryPercentMaxLabel</Label>
+			<Label>@DBMonitor:InstanceMemoryPercentMaxLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">

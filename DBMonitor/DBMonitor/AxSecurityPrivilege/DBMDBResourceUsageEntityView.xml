@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AxSecurityPrivilege xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
 	<Name>DBMDBResourceUsageEntityView</Name>
-	<Label>@DBMLockMonitor:DBResourceUsageEntityView</Label>
+	<Label>@DBMonitor:DBResourceUsageEntityView</Label>
 	<DataEntityPermissions>
 		<AxSecurityDataEntityPermission>
 			<Grant>

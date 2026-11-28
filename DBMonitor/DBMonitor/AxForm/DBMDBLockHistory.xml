@@ -179,7 +179,7 @@ public class DBMDBLockHistory extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMLockMonitor:LockingHistory</Caption>
+		<Caption xmlns="">@DBMonitor:LockingHistory</Caption>
 		<DataSource xmlns="">DBMDBLockHistory</DataSource>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>
@@ -345,7 +345,7 @@ public class DBMDBLockHistory extends FormRun
 							i:nil="true" />
 						<DataField>CreatedDateTime</DataField>
 						<DataSource>DBMDBLockHistory</DataSource>
-						<Label>@DBMLockMonitor:EndTime</Label>
+						<Label>@DBMonitor:EndTime</Label>
 					</AxFormControl>
 					<AxFormControl xmlns=""
 						i:type="AxFormStringControl">

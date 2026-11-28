@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMSQLQueryStorePlanExtDS_DBM_Extension</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Ensures cached QueryBuildRange references on <c>DBMSQLQueryStorePlanExt</c> are re-initialized before <c>executeQuery</c>.
+/// </summary>
+[ExtensionOf(formDataSourceStr(DBMSQLQueryStoreQuery, DBMSQLQueryStorePlanExt))]
+public final class DBMSQLQueryStorePlanExtDS_DBM_Extension
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>executeQuery</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Re-initializes plan query ranges before executing the query.
+    /// </summary>
+    public void executeQuery()
+    {
+        FormRun formRun = this.formRun();
+        Object formObj = formRun;
+        formObj.refreshPlanRanges(this.query());
+
+        next executeQuery();
+    }
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

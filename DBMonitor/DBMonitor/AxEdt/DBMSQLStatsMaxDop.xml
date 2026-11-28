@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMaxDop</Name>
-	<Label>@DBMSQLStats:MaxDop</Label>
-	<HelpText>@DBMSQLStats:MaxDopHelp</HelpText>
+	<Label>@DBMonitor:MaxDop</Label>
+	<HelpText>@DBMonitor:MaxDopHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

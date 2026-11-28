@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsStatementContextId</Name>
-	<Label>@DBMSQLStats:StatementContextId</Label>
-	<HelpText>@DBMSQLStats:StatementContextIdHelp</HelpText>
+	<Label>@DBMonitor:StatementContextId</Label>
+	<HelpText>@DBMonitor:StatementContextIdHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

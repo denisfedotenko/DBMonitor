@@ -30,5 +30,11 @@
 		<AxSecurityPrivilegeReference>
 			<Name>DBMDBResourceUsageEntityView</Name>
 		</AxSecurityPrivilegeReference>
+		<AxSecurityPrivilegeReference>
+			<Name>DBMParametersView</Name>
+		</AxSecurityPrivilegeReference>
+		<AxSecurityPrivilegeReference>
+			<Name>DBMParametersMaintain</Name>
+		</AxSecurityPrivilegeReference>
 	</Privileges>
 </AxSecurityDuty>

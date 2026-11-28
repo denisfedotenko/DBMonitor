@@ -88,7 +88,7 @@ public class DBMDBResourceUsage extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMLockMonitor:DBResourceUsage</Caption>
+		<Caption xmlns="">@DBMonitor:DBResourceUsage</Caption>
 		<DataSource xmlns="">DBMDBResourceUsage</DataSource>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>

@@ -61,7 +61,7 @@ public class DBMSQLHint extends FormRun
 	<DataSources />
 	<Design>
 		<BackgroundColor xmlns="">WindowBackground</BackgroundColor>
-		<Caption xmlns="">@DBMLockMonitor:EnterTheHint</Caption>
+		<Caption xmlns="">@DBMonitor:EnterTheHint</Caption>
 		<Frame xmlns="">Dialog</Frame>
 		<HideToolbar xmlns="">Yes</HideToolbar>
 		<Pattern xmlns="">DropDialog</Pattern>
@@ -77,7 +77,7 @@ public class DBMSQLHint extends FormRun
 				<WidthMode>SizeToAvailable</WidthMode>
 				<FormControlExtension
 					i:nil="true" />
-				<Text>@DBMLockMonitor:QueryHintTip</Text>
+				<Text>@DBMonitor:QueryHintTip</Text>
 			</AxFormControl>
 			<AxFormControl xmlns=""
 				i:type="AxFormGroupControl">

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMaxSpills</Name>
-	<Label>@DBMSQLStats:MaxSpills</Label>
-	<HelpText>@DBMSQLStats:MaxSpillsHelp</HelpText>
+	<Label>@DBMonitor:MaxSpills</Label>
+	<HelpText>@DBMonitor:MaxSpillsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

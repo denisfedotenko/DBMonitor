@@ -136,7 +136,7 @@ public class DBMDBResourceUsageArchive extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMLockMonitor:DBResourceUsageArchive</Caption>
+		<Caption xmlns="">@DBMonitor:DBResourceUsageArchive</Caption>
 		<DataSource xmlns="">DBMDBResourceUsageArchive</DataSource>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+	<Name>DBMLongQueriesStartDialog</Name>
+	<SourceCode>
+		<Declaration xmlns=""><![CDATA[
+[Form]
+public class DBMLongQueriesStartDialog extends FormRun
+{
+}
+]]></Declaration>
+		<Methods xmlns="">
+			<Method>
+				<Name>classDeclaration</Name>
+				<Source><![CDATA[
+[Form]
+public class DBMLongQueriesStartDialog extends FormRun
+{
+}
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Initializes the threshold field with the configured default value from <c>DBMParameters</c>.
+    /// </summary>
+    public void init()
+    {
+        super();
+        MinQueryDuration.value(DBMParameters::find().DefaultQueryExecTimeThreshold);
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>closeOk</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Starts the slow query profiler with the entered minimum duration and refreshes caller button states.
+    /// </summary>
+    public void closeOk()
+    {
+        int thresholdMs = MinQueryDuration.value();
+        if (thresholdMs < 0)
+        {
+            checkFailed("@DBMonitor:DefaultQueryExecTimeThresholdError");
+            return;
+        }
+
+        DBMLongQueriesProfiler::start(thresholdMs);
+
+        if (element.args().caller()
+            && element.args().caller() is FormRun)
+        {
+            FormRun callerForm = element.args().caller() as FormRun;
+            if (formHasMethod(callerForm, identifierStr(updateButtonStates)))
+            {
+                Object callerObj = callerForm;
+                callerObj.updateButtonStates();
+            }
+        }
+
+        super();
+    }
+]]></Source>
+			</Method>
+		</Methods>
+		<DataSources xmlns="" />
+		<DataControls xmlns="" />
+		<Members xmlns="" />
+	</SourceCode>
+	<DataSources />
+	<Design>
+		<Caption xmlns="">@DBMonitor:StartTrace</Caption>
+		<Pattern xmlns="">DropDialog</Pattern>
+		<PatternVersion xmlns="">1.2</PatternVersion>
+		<Style xmlns="">DropDialog</Style>
+		<Controls xmlns="">
+			<AxFormControl xmlns=""
+				i:type="AxFormGroupControl">
+				<Name>DialogContent</Name>
+				<Pattern>FieldsFieldGroups</Pattern>
+				<PatternVersion>1.1</PatternVersion>
+				<Type>Group</Type>
+				<WidthMode>SizeToAvailable</WidthMode>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormIntegerControl">
+						<Name>MinQueryDuration</Name>
+						<AutoDeclaration>Yes</AutoDeclaration>
+						<HelpText>@DBMonitor:MinQueryDurationMsHelp</HelpText>
+						<Type>Integer</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<ExtendedDataType>DBMSQLProfilerExecTimeThreshold</ExtendedDataType>
+						<Label>@DBMonitor:MinQueryDurationMs</Label>
+					</AxFormControl>
+				</Controls>
+				<ColumnsMode>Fill</ColumnsMode>
+				<Style>DialogContent</Style>
+			</AxFormControl>
+			<AxFormControl xmlns=""
+				i:type="AxFormButtonGroupControl">
+				<Name>DialogCommitContainer</Name>
+				<Type>ButtonGroup</Type>
+				<WidthMode>SizeToAvailable</WidthMode>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormCommandButtonControl">
+						<Name>OKButton</Name>
+						<Type>CommandButton</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<Command>OK</Command>
+						<DefaultButton>Yes</DefaultButton>
+						<Text>@DBMonitor:StartTrace</Text>
+					</AxFormControl>
+				</Controls>
+				<ArrangeMethod>HorizontalRight</ArrangeMethod>
+				<Style>DialogCommitContainer</Style>
+			</AxFormControl>
+		</Controls>
+	</Design>
+	<Parts />
+</AxForm>

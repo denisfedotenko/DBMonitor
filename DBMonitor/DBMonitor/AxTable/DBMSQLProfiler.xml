@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMSQLProfiler</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Global singleton state table tracking whether the SQL slow query profiler trace is running.
+/// </summary>
+public class DBMSQLProfiler extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Finds the single global <c>DBMSQLProfiler</c> state record, creating it if it does not exist.
+    /// </summary>
+    /// <param name="_forUpdate">
+    /// true to select the record for update; optional.
+    /// </param>
+    /// <returns>
+    /// The <c>DBMSQLProfiler</c> record.
+    /// </returns>
+    public static DBMSQLProfiler find(boolean _forUpdate = false)
+    {
+        DBMSQLProfiler sqlProfiler;
+
+        sqlProfiler.selectForUpdate(_forUpdate);
+
+        select firstonly sqlProfiler;
+
+        if (!sqlProfiler.RecId && !sqlProfiler.isTmp())
+        {
+            ttsbegin;
+            select firstonly forupdate sqlProfiler;
+            if (!sqlProfiler.RecId)
+            {
+                sqlProfiler.traceIsRunning = NoYes::No;
+                sqlProfiler.insert();
+            }
+            ttscommit;
+
+            if (!_forUpdate)
+            {
+                sqlProfiler.selectForUpdate(false);
+            }
+        }
+
+        return sqlProfiler;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isTraceRunning</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Returns whether the slow query profiler trace is currently marked as running.
+    /// </summary>
+    /// <returns>
+    /// true if the trace is running; otherwise, false.
+    /// </returns>
+    public static boolean isTraceRunning()
+    {
+        DBMSQLProfiler sqlProfiler;
+        select firstonly traceIsRunning from sqlProfiler;
+        return sqlProfiler.traceIsRunning == NoYes::Yes;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>setTraceIsRunning</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Updates the global trace running state.
+    /// </summary>
+    /// <param name="_traceIsRunning">
+    /// NoYes::Yes if running; NoYes::No otherwise.
+    /// </param>
+    public static void setTraceIsRunning(NoYes _traceIsRunning)
+    {
+        ttsbegin;
+        DBMSQLProfiler sqlProfiler = DBMSQLProfiler::find(true);
+        if (sqlProfiler.traceIsRunning != _traceIsRunning)
+        {
+            sqlProfiler.traceIsRunning = _traceIsRunning;
+            sqlProfiler.update();
+        }
+        ttscommit;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Prevents deletion of the singleton state record.
+    /// </summary>
+    public void delete()
+    {
+        throw error("@SYS23721");
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>setSessionStarted</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Records the started session name and UTC start time and marks the trace as running.
+    /// </summary>
+    /// <param name="_sessionName">
+    /// The SQL extended event session name/ID.
+    /// </param>
+    /// <param name="_startTime">
+    /// The UTC timestamp when the session was started.
+    /// </param>
+    public static void setSessionStarted(DBMSQLEventSessionName _sessionName, utcdatetime _startTime)
+    {
+        ttsbegin;
+        DBMSQLProfiler sqlProfiler = DBMSQLProfiler::find(true);
+        sqlProfiler.traceIsRunning = NoYes::Yes;
+        sqlProfiler.SessionName = _sessionName;
+        sqlProfiler.SessionStartTime = _startTime;
+        sqlProfiler.update();
+        ttscommit;
+    }
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<Label>@DBMonitor:DBMSQLProfiler</Label>
+	<TableGroup>Parameter</TableGroup>
+	<Modules>SystemAdministration</Modules>
+	<SaveDataPerCompany>No</SaveDataPerCompany>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>traceIsRunning</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionName</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionStartTime</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>traceIsRunning</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionName</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionStartTime</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>traceIsRunning</Name>
+			<ExtendedDataType>NoYesId</ExtendedDataType>
+			<Label>@DBMonitor:TraceIsRunning</Label>
+			<EnumType>NoYes</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>SessionName</Name>
+			<ExtendedDataType>DBMSQLEventSessionName</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldUtcDateTime">
+			<Name>SessionStartTime</Name>
+			<ExtendedDataType>UTCTimestamp</ExtendedDataType>
+			<Label>@DBMonitor:SessionStartTime</Label>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes />
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

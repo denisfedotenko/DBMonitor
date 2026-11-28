@@ -3,7 +3,7 @@
 	<Name>DBMUpdateTableStatistics</Name>
 	<EnumParameter>Synchronous</EnumParameter>
 	<EnumTypeParameter>SysOperationExecutionMode</EnumTypeParameter>
-	<Label>@DBMUpdateTableStats:UpdateStatistics</Label>
+	<Label>@DBMonitor:UpdStats_UpdateStatistics</Label>
 	<Object>DBMUpdateTableStatisticsController</Object>
 	<ObjectType>Class</ObjectType>
 	<Parameters>DBMUpdateTableStatisticsService.process</Parameters>

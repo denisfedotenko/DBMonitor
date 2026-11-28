@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSQLStatsQueryHash</Name>
-	<Label>@DBMSQLStats:QueryHash</Label>
-	<HelpText>@DBMSQLStats:QueryHashHelp</HelpText>
+	<Label>@DBMonitor:QueryHash</Label>
+	<HelpText>@DBMonitor:SQLStats_QueryHashHelp</HelpText>
 	<StringSize>20</StringSize>
 	<ArrayElements />
 	<Relations />

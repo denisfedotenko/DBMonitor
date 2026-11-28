@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgClrTime</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgClrTime</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgClrTimeHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgClrTime</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgClrTimeHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgWorkerTime</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgWorkerTime</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgWorkerTimeHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgWorkerTime</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgWorkerTimeHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

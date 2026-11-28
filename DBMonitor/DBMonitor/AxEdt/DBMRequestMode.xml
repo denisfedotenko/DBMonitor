@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMRequestMode</Name>
-	<HelpText>@DBMLockMonitor:RequestTypeHelp</HelpText>
-	<Label>@DBMLockMonitor:RequestTypeLabel</Label>
+	<HelpText>@DBMonitor:RequestTypeHelp</HelpText>
+	<Label>@DBMonitor:RequestTypeLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

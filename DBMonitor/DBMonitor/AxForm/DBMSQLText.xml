@@ -2,6 +2,21 @@
 <AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
 	<Name>DBMSQLText</Name>
 	<SourceCode>
+		<Declaration xmlns=""><![CDATA[
+[Form]
+public class DBMSQLText extends FormRun
+{
+    Object callerFormRun;
+    DBMSQLHandle statementHandle;
+    DBMSQLHandle planHandle;
+    DBMSQLQueryStoreQueryTextId querytextId;
+    DBMSQLQueryStorePlanId queryPlanId;
+    boolean isPlanCacheBased;
+    boolean isDirectSqlText;
+    int startOffset;
+    int endOffset;
+}
+]]></Declaration>
 		<Methods xmlns="">
 			<Method>
 				<Name>classDeclaration</Name>
@@ -24,8 +39,11 @@ public class DBMSQLText extends FormRun
 			<Method>
 				<Name>init</Name>
 				<Source><![CDATA[
+
     public void init()
     {
+        boolean isDirectSqlText = false;
+
         if (element.args().caller()
             && element.args().caller() is FormRun)
         {
@@ -38,11 +56,16 @@ public class DBMSQLText extends FormRun
                 callerFormRun = callerForm;
                 isPlanCacheBased = true;
             }
-            else  if (formHasMethod(callerForm, identifierStr(getQueryTextId))
-            && formHasMethod(callerForm, identifierStr(getQueryPlanId)))
+            else if (formHasMethod(callerForm, identifierStr(getQueryTextId))
+                && formHasMethod(callerForm, identifierStr(getQueryPlanId)))
             {
                 callerFormRun = callerForm;
                 isPlanCacheBased = false;
+            }
+            else if (formHasMethod(callerForm, identifierStr(getSQLText)))
+            {
+                callerFormRun = callerForm;
+                isDirectSqlText = true;
             }
             else
             {
@@ -50,25 +73,30 @@ public class DBMSQLText extends FormRun
             }
         }
         super();
-        str SQLWarning =  "@DBMonitor:SQLTextWarning";
+        str SQLWarning = "@DBMonitor:SQLTextWarning";
         str SQLTextSample;
-        if (isPlanCacheBased)
+        if (isDirectSqlText)
+        {
+            SQLTextSample = callerFormRun.getSQLText();
+            SQLText.text(SQLTextSample);
+        }
+        else if (isPlanCacheBased)
         {
             statementHandle = callerFormRun.getSQLHandle();
             planHandle = callerFormRun.getPlanHandle();
             startOffset = callerFormRun.getStartOffset();
             endOffset = callerFormRun.getEndOffset();
-            SQLTextSample = DBMSQLUtils::getSqlTextSample(statementHandle, planHandle,startOffset,endOffset);
+            SQLTextSample = DBMSQLUtils::getSqlTextSample(statementHandle, planHandle, startOffset, endOffset);
+            SQLText.text(SQLWarning + '\n' + SQLTextSample);
         }
         else
         {
             querytextId = callerFormRun.getQueryTextId();
             queryPlanId = callerFormRun.getQueryPlanId();
             SQLTextSample = DBMSQLUtils::getSqlTextSampleQueryStore(querytextId, queryPlanId);
+            SQLText.text(SQLWarning + '\n' + SQLTextSample);
         }
-        SQLText.text(SQLWarning+'\n'+SQLTextSample);
     }
-
 ]]></Source>
 			</Method>
 		</Methods>

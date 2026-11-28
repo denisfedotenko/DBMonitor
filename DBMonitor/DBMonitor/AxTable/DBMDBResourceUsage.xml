@@ -9,7 +9,7 @@ public class DBMDBResourceUsage extends common
 ]]></Declaration>
 		<Methods />
 	</SourceCode>
-	<Label>@DBMLockMonitor:DBResourceUsage</Label>
+	<Label>@DBMonitor:DBResourceUsage</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -45,7 +45,7 @@ public class DBMDBResourceUsage extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>DBResources</Name>
-			<Label>@DBMLockMonitor:OurDBUsage</Label>
+			<Label>@DBMonitor:OurDBUsage</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>CPUPercent</DataField>
@@ -72,7 +72,7 @@ public class DBMDBResourceUsage extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>InstanceResources</Name>
-			<Label>@DBMLockMonitor:InstanceUsage</Label>
+			<Label>@DBMonitor:InstanceUsage</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>instanceCpuPercent</DataField>
@@ -84,7 +84,7 @@ public class DBMDBResourceUsage extends common
 		</AxTableFieldGroup>
 		<AxTableFieldGroup>
 			<Name>timeStamp</Name>
-			<Label>@DBMLockMonitor:Timestamp</Label>
+			<Label>@DBMonitor:Timestamp</Label>
 			<Fields>
 				<AxTableFieldGroupField>
 					<DataField>timeStamp</DataField>

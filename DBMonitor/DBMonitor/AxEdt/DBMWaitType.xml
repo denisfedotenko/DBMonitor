@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMWaitType</Name>
-	<Label>@DBMSQLMon:SQLWaitType</Label>
+	<Label>@DBMonitor:SQLWaitType</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

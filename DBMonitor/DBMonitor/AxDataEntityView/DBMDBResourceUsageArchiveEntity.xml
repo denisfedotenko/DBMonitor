@@ -10,7 +10,7 @@ public class DBMDBResourceUsageArchiveEntity extends common
 ]]></Declaration>
 		<Methods />
 	</SourceCode>
-	<Label>@DBMLockMonitor:DBResourceUsageArchive</Label>
+	<Label>@DBMonitor:DBResourceUsageArchive</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>

@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AxEnum xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
 	<Name>DBMUpdateStatisticsObjType</Name>
-	<Help>@DBMUpdateTableStats:UpdateStatisticsObjectHelp</Help>
-	<Label>@DBMUpdateTableStats:UpdateStatisticsObjectLabel</Label>
+	<Help>@DBMonitor:UpdateStatisticsObjectHelp</Help>
+	<Label>@DBMonitor:UpdateStatisticsObjectLabel</Label>
 	<EnumValues>
 		<AxEnumValue>
 			<Name>Form</Name>
-			<Label>@DBMUpdateTableStats:Form</Label>
+			<Label>@DBMonitor:Form</Label>
 		</AxEnumValue>
 		<AxEnumValue>
 			<Name>Table</Name>
-			<Label>@DBMUpdateTableStats:Table</Label>
+			<Label>@DBMonitor:Table</Label>
 			<Value>1</Value>
 		</AxEnumValue>
 		<AxEnumValue>
 			<Name>View</Name>
-			<Label>@DBMUpdateTableStats:View</Label>
+			<Label>@DBMonitor:View</Label>
 			<Value>2</Value>
 		</AxEnumValue>
 		<AxEnumValue>
 			<Name>DataEntity</Name>
-			<Label>@DBMUpdateTableStats:DataEntity</Label>
+			<Label>@DBMonitor:DataEntity</Label>
 			<Value>3</Value>
 		</AxEnumValue>
 	</EnumValues>

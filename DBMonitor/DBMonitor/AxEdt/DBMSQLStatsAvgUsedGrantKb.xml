@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgUsedGrantKb</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgUsedGrantKb</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgUsedGrantKbHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgUsedGrantKb</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgUsedGrantKbHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

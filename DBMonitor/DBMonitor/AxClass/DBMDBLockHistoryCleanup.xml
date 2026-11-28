@@ -84,7 +84,7 @@ class DBMDBLockHistoryCleanup extends RunBaseBatch implements BatchRetryable
     {
         DialogRunbase dlg = super();
         
-        dialogHistoryLimit = dlg.addField(extendedtypestr(Days), "@SYS69354", "@DBMLockMonitor:NumberOfDaysToKeep");
+        dialogHistoryLimit = dlg.addField(extendedtypestr(Days), "@SYS69354", "@DBMonitor:NumberOfDaysToKeep");
         dialogHistoryLimit.value(historyLimit);
 
 
@@ -187,7 +187,7 @@ class DBMDBLockHistoryCleanup extends RunBaseBatch implements BatchRetryable
 				<Source><![CDATA[
     client server static ClassDescription description()
     {
-        return "@DBMLockMonitor:CleanupDBLockHistory";
+        return "@DBMonitor:CleanupDBLockHistory";
     }
 
 ]]></Source>

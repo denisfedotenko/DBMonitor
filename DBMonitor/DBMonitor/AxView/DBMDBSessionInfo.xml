@@ -41,7 +41,7 @@ public class DBMDBSessionInfo extends common
 			</Method>
 		</Methods>
 	</SourceCode>
-	<Label>@DBMLockMonitor:DBSessionInfo</Label>
+	<Label>@DBMonitor:DBSessionInfo</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -74,8 +74,8 @@ public class DBMDBSessionInfo extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedInt">
 			<Name>rootSpid</Name>
-			<HelpText>@DBMLockMonitor:RootSPIDHelp</HelpText>
-			<Label>@DBMLockMonitor:RootSPIDLabel</Label>
+			<HelpText>@DBMonitor:RootSPIDHelp</HelpText>
+			<Label>@DBMonitor:RootSPIDLabel</Label>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<ViewMethod>dummyInt</ViewMethod>
 		</AxViewField>
@@ -88,15 +88,15 @@ public class DBMDBSessionInfo extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedInt">
 			<Name>spid</Name>
-			<Label>@DBMLockMonitor:CurrentSPID</Label>
+			<Label>@DBMonitor:CurrentSPID</Label>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<ViewMethod>dummyInt</ViewMethod>
 		</AxViewField>
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedUtcDateTime">
 			<Name>loginTime</Name>
-			<HelpText>@DBMLockMonitor:LoginTimeHelp</HelpText>
-			<Label>@DBMLockMonitor:LoginTimeLabel</Label>
+			<HelpText>@DBMonitor:LoginTimeHelp</HelpText>
+			<Label>@DBMonitor:LoginTimeLabel</Label>
 			<ExtendedDataType>UTCTimestamp</ExtendedDataType>
 			<ViewMethod>dummyDateTime</ViewMethod>
 		</AxViewField>
@@ -115,40 +115,40 @@ public class DBMDBSessionInfo extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>currentSQL</Name>
-			<HelpText>@DBMLockMonitor:CurrentSQLHelp</HelpText>
-			<Label>@DBMLockMonitor:CurrentSQLLabel</Label>
+			<HelpText>@DBMonitor:CurrentSQLHelp</HelpText>
+			<Label>@DBMonitor:CurrentSQLLabel</Label>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
 			<ViewMethod>dummyStr</ViewMethod>
 		</AxViewField>
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>cursorSQL</Name>
-			<HelpText>@DBMLockMonitor:CursorSQLHelp</HelpText>
-			<Label>@DBMLockMonitor:CursorSQLLabel</Label>
+			<HelpText>@DBMonitor:CursorSQLHelp</HelpText>
+			<Label>@DBMonitor:CursorSQLLabel</Label>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
 			<ViewMethod>dummyStr</ViewMethod>
 		</AxViewField>
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>recentSQL</Name>
-			<HelpText>@DBMLockMonitor:RecentSQLHelp</HelpText>
-			<Label>@DBMLockMonitor:RecentSQLLabel</Label>
+			<HelpText>@DBMonitor:RecentSQLHelp</HelpText>
+			<Label>@DBMonitor:RecentSQLLabel</Label>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
 			<ViewMethod>dummyStr</ViewMethod>
 		</AxViewField>
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedInt">
 			<Name>blockingSpid</Name>
-			<HelpText>@DBMLockMonitor:BlockingSPIDHelp</HelpText>
-			<Label>@DBMLockMonitor:BlockingSPIDLabel</Label>
+			<HelpText>@DBMonitor:BlockingSPIDHelp</HelpText>
+			<Label>@DBMonitor:BlockingSPIDLabel</Label>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<ViewMethod>dummyInt</ViewMethod>
 		</AxViewField>
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedUtcDateTime">
 			<Name>startTime</Name>
-			<HelpText>@DBMLockMonitor:StartTimeHelp</HelpText>
-			<Label>@DBMLockMonitor:StartTimeLabel</Label>
+			<HelpText>@DBMonitor:StartTimeHelp</HelpText>
+			<Label>@DBMonitor:StartTimeLabel</Label>
 			<ExtendedDataType>UTCTimestamp</ExtendedDataType>
 			<ViewMethod>dummyDateTime</ViewMethod>
 		</AxViewField>
@@ -188,7 +188,7 @@ public class DBMDBSessionInfo extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>objectName</Name>
-			<HelpText>@DBMLockMonitor:ObjectNameHelp</HelpText>
+			<HelpText>@DBMonitor:ObjectNameHelp</HelpText>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
 			<ViewMethod>dummyStr</ViewMethod>
 			<StringSize>128</StringSize>
@@ -196,8 +196,8 @@ public class DBMDBSessionInfo extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>indexName</Name>
-			<HelpText>@DBMLockMonitor:IndexNameHelp</HelpText>
-			<Label>@DBMLockMonitor:IndexNameLabel</Label>
+			<HelpText>@DBMonitor:IndexNameHelp</HelpText>
+			<Label>@DBMonitor:IndexNameLabel</Label>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
 			<ViewMethod>dummyStr</ViewMethod>
 			<StringSize>128</StringSize>

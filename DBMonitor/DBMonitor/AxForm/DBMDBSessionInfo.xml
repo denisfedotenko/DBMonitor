@@ -142,7 +142,7 @@ public class DBMDBSessionInfo extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMLockMonitor:DBSessionInfo</Caption>
+		<Caption xmlns="">@DBMonitor:DBSessionInfo</Caption>
 		<DataSource xmlns="">DBMDBSessionInfo</DataSource>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>

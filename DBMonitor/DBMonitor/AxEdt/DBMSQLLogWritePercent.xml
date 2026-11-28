@@ -3,8 +3,8 @@
 	i:type="AxEdtReal">
 	<Name>DBMSQLLogWritePercent</Name>
 	<Extends>Percent</Extends>
-	<HelpText>@DBMLockMonitor:LogWritePercentHelp</HelpText>
-	<Label>@DBMLockMonitor:LogWritePercentLabel</Label>
+	<HelpText>@DBMonitor:LogWritePercentHelp</HelpText>
+	<Label>@DBMonitor:LogWritePercentLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

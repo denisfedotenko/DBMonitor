@@ -20,6 +20,7 @@ public class DBMLockMonitorBatch extends RunBaseBatch
 			<Method>
 				<Name>run</Name>
 				<Source><![CDATA[
+
     /// <summary>
     /// the main run() method
     /// </summary>
@@ -27,24 +28,21 @@ public class DBMLockMonitorBatch extends RunBaseBatch
     {
         while (true)
         {
-            SystemJobParameters systemJobParameters = SystemJobParameters::find();
-            if (!systemJobParameters.DBMActivateLockMonitor)
+            DBMParameters dbmParameters = DBMParameters::find();
+            if (!dbmParameters.ActivateLockMonitor)
             {
                 break;
             }
             if (this.parseLocks())
             {
-                sleep(systemJobParameters.DBMLockMonReScanFreq * 1000);
+                sleep(dbmParameters.LockMonReScanFreq * 1000);
             }
             else
             {
-                sleep(systemJobParameters.DBMLockMonMonitorFreq * 1000);
+                sleep(dbmParameters.LockMonMonitorFreq * 1000);
             }
-
-
         }
     }
-
 ]]></Source>
 			</Method>
 			<Method>
@@ -220,7 +218,7 @@ public class DBMLockMonitorBatch extends RunBaseBatch
     /// </returns>
     public static ClassDescription description()
     {
-        return "@DBMLockMonitor:DBMLockMon";
+        return "@DBMonitor:DBMLockMon";
     }
 
 ]]></Source>
@@ -292,7 +290,7 @@ public class DBMLockMonitorBatch extends RunBaseBatch
         }
         else
         {
-            warning(strFmt("@DBMLockMonitor:BatchAlreadyExists",DBMLockMonitorBatch::description()));
+            warning(strFmt("@DBMonitor:BatchAlreadyExists",DBMLockMonitorBatch::description()));
         }
     }
 

@@ -379,7 +379,7 @@ public class DBMSQLActiveQueriesForm extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMSQLMon:ActiveQueries</Caption>
+		<Caption xmlns="">@DBMonitor:ActiveQueries</Caption>
 		<DataSource xmlns="">DBMSQLActiveQueries</DataSource>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>

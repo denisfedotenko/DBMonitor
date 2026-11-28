@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSQLStatsStatementSqlHandle</Name>
-	<Label>@DBMSQLStats:StatementSqlHandle</Label>
-	<HelpText>@DBMSQLStats:StatementSqlHandleHelp</HelpText>
+	<Label>@DBMonitor:StatementSqlHandle</Label>
+	<HelpText>@DBMonitor:StatementSqlHandleHelp</HelpText>
 	<StringSize>130</StringSize>
 	<ArrayElements />
 	<Relations />

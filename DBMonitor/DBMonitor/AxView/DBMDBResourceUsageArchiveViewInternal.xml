@@ -18,12 +18,11 @@ public class DBMDBResourceUsageArchiveViewInternal extends common
                                            identifierStr(DBMDBResourceUsage),
                                            fieldStr(DBMDBResourceUsage,timeStamp)),
             SysComputedColumn::returnField(viewstr(DBMDBResourceUsageArchiveViewInternal),
-                                           identifierStr(SystemJobParameters),
-                                           fieldStr(SystemJobParameters,DBMDBResArchivalUnit)),
+                                           identifierStr(DBMParameters),
+                                           fieldStr(DBMParameters,DBResArchivalUnit)),
             'minute');
 
     }
-
 ]]></Source>
 			</Method>
 		</Methods>
@@ -131,9 +130,9 @@ public class DBMDBResourceUsageArchiveViewInternal extends common
 				<Table>DBMDBResourceUsage</Table>
 				<DataSources>
 					<AxQuerySimpleEmbeddedDataSource>
-						<Name>SystemJobParameters</Name>
+						<Name>DBMParameters</Name>
 						<DynamicFields>Yes</DynamicFields>
-						<Table>SystemJobParameters</Table>
+						<Table>DBMParameters</Table>
 						<DataSources />
 						<DerivedDataSources />
 						<Fields />

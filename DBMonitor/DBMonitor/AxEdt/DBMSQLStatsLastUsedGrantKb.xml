@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsLastUsedGrantKb</Name>
-	<Label>@DBMSQLStats:LastUsedGrantKb</Label>
-	<HelpText>@DBMSQLStats:LastUsedGrantKbHelp</HelpText>
+	<Label>@DBMonitor:LastUsedGrantKb</Label>
+	<HelpText>@DBMonitor:LastUsedGrantKbHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

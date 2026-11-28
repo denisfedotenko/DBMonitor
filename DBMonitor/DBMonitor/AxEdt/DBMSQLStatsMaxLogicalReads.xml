@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMaxLogicalReads</Name>
-	<Label>@DBMSQLStats:MaxLogicalReads</Label>
-	<HelpText>@DBMSQLStats:MaxLogicalReadsHelp</HelpText>
+	<Label>@DBMonitor:MaxLogicalReads</Label>
+	<HelpText>@DBMonitor:MaxLogicalReadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

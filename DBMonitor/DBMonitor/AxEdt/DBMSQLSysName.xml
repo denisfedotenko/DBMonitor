@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSQLSysName</Name>
-	<Label>@DBMLockMonitor:ObjectNameLabel</Label>
+	<Label>@DBMonitor:ObjectNameLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

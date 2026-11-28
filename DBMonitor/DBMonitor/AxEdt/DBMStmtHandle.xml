@@ -3,7 +3,7 @@
 	i:type="AxEdtString">
 	<Name>DBMStmtHandle</Name>
 	<Extends>DBMSQLHandle</Extends>
-	<Label>@DBMSQLMon:SQLStatementHandle</Label>
+	<Label>@DBMonitor:SQLStatementHandle</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

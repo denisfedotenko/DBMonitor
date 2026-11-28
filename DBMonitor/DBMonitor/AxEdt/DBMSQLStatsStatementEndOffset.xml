@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt">
 	<Name>DBMSQLStatsStatementEndOffset</Name>
-	<Label>@DBMSQLStats:StatementEndOffset</Label>
-	<HelpText>@DBMSQLStats:StatementEndOffsetHelp</HelpText>
+	<Label>@DBMonitor:StatementEndOffset</Label>
+	<HelpText>@DBMonitor:StatementEndOffsetHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

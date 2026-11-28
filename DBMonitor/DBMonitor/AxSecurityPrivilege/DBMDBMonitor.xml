@@ -254,6 +254,27 @@
 				</AxSecurityEntryPointReferenceForm>
 			</Forms>
 		</AxSecurityEntryPointReference>
+		<AxSecurityEntryPointReference>
+			<Name>DBMLongQueries</Name>
+			<Grant>
+				<Read>Allow</Read>
+			</Grant>
+			<ObjectName>DBMLongQueries</ObjectName>
+			<ObjectType>MenuItemDisplay</ObjectType>
+			<Forms />
+		</AxSecurityEntryPointReference>
+		<AxSecurityEntryPointReference>
+			<Name>DBMLongQueriesStartDialog</Name>
+			<Grant>
+				<Create>Allow</Create>
+				<Delete>Allow</Delete>
+				<Read>Allow</Read>
+				<Update>Allow</Update>
+			</Grant>
+			<ObjectName>DBMLongQueriesStartDialog</ObjectName>
+			<ObjectType>MenuItemDisplay</ObjectType>
+			<Forms />
+		</AxSecurityEntryPointReference>
 	</EntryPoints>
 	<FormControlOverrides />
 </AxSecurityPrivilege>
