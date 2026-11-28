@@ -218,6 +218,12 @@ public class DBMLongQueries extends common
 			<Name>ShowplanXml</Name>
 			<ExtendedDataType>DBMSQLStatsQueryPlan</ExtendedDataType>
 		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>Processed</Name>
+			<Label>@DBMonitor:Processed</Label>
+			<EnumType>NoYes</EnumType>
+		</AxTableField>
 	</Fields>
 	<FullTextIndexes />
 	<Indexes>
@@ -227,6 +233,18 @@ public class DBMLongQueries extends common
 			<Fields>
 				<AxTableIndexField>
 					<DataField>EventSessionName</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>ProcessedIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>Processed</DataField>
 				</AxTableIndexField>
 				<AxTableIndexField>
 					<DataField>EventTimestamp</DataField>

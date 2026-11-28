@@ -18,7 +18,7 @@ public class DBMLongQueries extends FormRun
 				<Source><![CDATA[
 
     /// <summary>
-    /// Initializes sorting, control event handlers, timer, recovery check, and Start/Stop button states.
+    /// Initializes sorting, hidden processed-only filter, control event handlers, recovery check, and button states.
     /// </summary>
     public void init()
     {
@@ -28,29 +28,17 @@ public class DBMLongQueries extends FormRun
         qbds.addSortField(fieldNum(DBMLongQueries, EventTimestamp), SortOrder::Descending);
         qbds.addSortField(fieldNum(DBMLongQueries, RecId), SortOrder::Descending);
 
+        QueryBuildRange processedRange = qbds.addRange(fieldNum(DBMLongQueries, Processed));
+        processedRange.value(queryValue(NoYes::Yes));
+        processedRange.status(RangeStatus::Hidden);
+
         StopTrace.OnClicked += eventhandler(this.onStopTraceClicked);
+        ProcessEvents.OnClicked += eventhandler(this.onProcessEventsClicked);
         QueryPlan.OnClicked += eventhandler(this.onQueryPlanClicked);
-        AutoRefresh.OnModified += eventhandler(this.onAutoRefreshModified);
-        AutoRefreshTimer.onElapsed += eventhandler(this.onAutoRefreshTimerElapsed);
-        AutoRefreshTimer.enabled(false);
         DBMLongQueries_ds.OnSelectionChanged += eventhandler(this.onDataSourceSelectionChanged);
 
         DBMLongQueriesProfiler::recover();
         element.updateButtonStates();
-    }
-]]></Source>
-			</Method>
-			<Method>
-				<Name>close</Name>
-				<Source><![CDATA[
-
-    /// <summary>
-    /// Stops the auto-refresh timer when closing the form.
-    /// </summary>
-    public void close()
-    {
-        AutoRefreshTimer.enabled(false);
-        super();
     }
 ]]></Source>
 			</Method>
@@ -74,6 +62,7 @@ public class DBMLongQueries extends FormRun
         {
             StartTrace.enabled(false);
             StopTrace.enabled(false);
+            ProcessEvents.enabled(false);
             sqlTextControl.enabled(false);
             planCacheControl.enabled(false);
             queryStoreControl.enabled(false);
@@ -83,6 +72,7 @@ public class DBMLongQueries extends FormRun
         {
             StartTrace.enabled(!isRunning);
             StopTrace.enabled(isRunning);
+            ProcessEvents.enabled(true);
             sqlTextControl.enabled(true);
             planCacheControl.enabled(true);
             queryStoreControl.enabled(true);
@@ -185,47 +175,20 @@ public class DBMLongQueries extends FormRun
 ]]></Source>
 			</Method>
 			<Method>
-				<Name>onAutoRefreshModified</Name>
+				<Name>onProcessEventsClicked</Name>
 				<Source><![CDATA[
 
     /// <summary>
-    /// Starts or stops the auto-refresh timer when the Auto refresh checkbox changes.
+    /// Parses collected unprocessed extended events on AOS and refreshes the form grid.
     /// </summary>
-    /// <param name="_sender">The checkbox control.</param>
+    /// <param name="_sender">The clicked button control.</param>
     /// <param name="_e">Event arguments.</param>
-    private void onAutoRefreshModified(FormControl _sender, FormControlEventArgs _e)
+    private void onProcessEventsClicked(FormControl _sender, FormControlEventArgs _e)
     {
-        if (AutoRefresh.checked())
-        {
-            int freqSec = DBMParameters::find().TraceUpdateFrequency;
-            if (freqSec < 3)
-            {
-                freqSec = 15;
-            }
-            AutoRefreshTimer.interval(freqSec);
-            AutoRefreshTimer.enabled(true);
-        }
-        else
-        {
-            AutoRefreshTimer.enabled(false);
-        }
-    }
-]]></Source>
-			</Method>
-			<Method>
-				<Name>onAutoRefreshTimerElapsed</Name>
-				<Source><![CDATA[
-
-    /// <summary>
-    /// Timer callback that refreshes the grid and updates button states while Auto refresh is checked.
-    /// </summary>
-    private void onAutoRefreshTimerElapsed()
-    {
-        if (!element.closed() && AutoRefresh.checked())
-        {
-            DBMLongQueries_ds.research(true);
-            element.updateButtonStates();
-        }
+        int processedCount = DBMLongQueriesProfiler::processUnprocessedEvents();
+        info(strFmt("@DBMonitor:ProcessedEventsInfo", processedCount));
+        DBMLongQueries_ds.research(true);
+        element.updateButtonStates();
     }
 ]]></Source>
 			</Method>
@@ -360,6 +323,16 @@ public class DBMLongQueries extends FormRun
 									i:nil="true" />
 								<Text>@DBMonitor:StopTrace</Text>
 							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormButtonControl">
+								<Name>ProcessEvents</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
+								<HelpText>@DBMonitor:ProcessCollectedDataHelp</HelpText>
+								<Type>Button</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<Text>@DBMonitor:ProcessCollectedData</Text>
+							</AxFormControl>
 						</Controls>
 					</AxFormControl>
 					<AxFormControl xmlns=""
@@ -450,16 +423,6 @@ public class DBMLongQueries extends FormRun
 								</AxFormControlExtensionProperty>
 							</ExtensionProperties>
 						</FormControlExtension>
-					</AxFormControl>
-					<AxFormControl xmlns=""
-						i:type="AxFormCheckBoxControl">
-						<Name>AutoRefresh</Name>
-						<AutoDeclaration>Yes</AutoDeclaration>
-						<HelpText>@DBMonitor:AutoRefreshHelp</HelpText>
-						<Type>CheckBox</Type>
-						<FormControlExtension
-							i:nil="true" />
-						<Label>@DBMonitor:AutoRefresh</Label>
 					</AxFormControl>
 				</Controls>
 				<ArrangeMethod>HorizontalLeft</ArrangeMethod>
@@ -684,36 +647,6 @@ public class DBMLongQueries extends FormRun
 				</Controls>
 				<DataSource>DBMLongQueries</DataSource>
 				<Style>Tabular</Style>
-			</AxFormControl>
-			<AxFormControl xmlns=""
-				i:type="AxFormGroupControl">
-				<Name>TimerGroup</Name>
-				<Pattern>Custom</Pattern>
-				<Type>Group</Type>
-				<FormControlExtension
-					i:nil="true" />
-				<Controls>
-					<AxFormControl>
-						<Name>AutoRefreshTimer</Name>
-						<AutoDeclaration>Yes</AutoDeclaration>
-						<FormControlExtension>
-							<Name>TimerControl</Name>
-							<ExtensionComponents />
-							<ExtensionProperties>
-								<AxFormControlExtensionProperty>
-									<Name>interval</Name>
-									<Type>Int32</Type>
-									<Value>0</Value>
-								</AxFormControlExtensionProperty>
-								<AxFormControlExtensionProperty>
-									<Name>startOnFormCreation</Name>
-									<Type>Enum</Type>
-									<TypeName>NoYes</TypeName>
-								</AxFormControlExtensionProperty>
-							</ExtensionProperties>
-						</FormControlExtension>
-					</AxFormControl>
-				</Controls>
 			</AxFormControl>
 		</Controls>
 	</Design>
