@@ -241,29 +241,67 @@ public class DBMSQLQueryStoreQuery extends FormRun
 						<Source><![CDATA[
         public void executeQuery()
         {
+            container packedRanges;
+            if (this.queryRun())
+            {
+                packedRanges = SysQuery::packRangeAndSortorder(this.queryRun().query());
+            }
+
             element.refreshPeriodSummary();
-			DBMSQLQueryStoreExtSummary_ds.queryBuildDataSource().enabled(ShowSummaries.value());
-			element.setSummaryFieldsVisible(ShowSummaries.value());
+            DBMSQLQueryStoreExtSummary_ds.queryBuildDataSource().enabled(ShowSummaries.value());
+            element.setSummaryFieldsVisible(ShowSummaries.value());
+
+            Query query = this.query();
+            if (packedRanges != conNull())
+            {
+                SysQuery::unpackRangeAndSortorder(query, packedRanges);
+            }
+
+            QueryBuildDataSource qbdsQuery = query.dataSourceTable(tableNum(DBMSQLQueryStoreQueryExt));
+            if (qbdsQuery)
+            {
+                qbrQueryId = SysQuery::findOrCreateRange(qbdsQuery, fieldNum(DBMSQLQueryStoreQueryExt, QueryId));
+            }
+
+            QueryBuildDataSource qbdsInterval = query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+            if (qbdsInterval)
+            {
+                qbrQueryStart = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, StartTime));
+                qbrQueryEnd = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, EndTime));
+            }
+
             if (!isPlanCacheBased)
             {
                 utcdatetime fromDateTime = filterFrom.dateTimeValue();
                 utcdatetime toDateTime = filterTo.dateTimeValue();
-                switch(true)
+                if (qbrQueryStart && qbrQueryEnd)
                 {
-                    case FromDateTime && toDateTime:
-                        qbrQueryStart.value(SysQuery::range(FromDateTime, ToDateTime));
-                        qbrQueryEnd.value(SysQuery::range(FromDateTime, ToDateTime));
-                        break;
-                    case FromDateTime && !ToDateTime:
-                        qbrQueryStart.value(SysQuery::range(FromDateTime, DateTimeUtil::maxValue()));
-                        qbrQueryEnd.value(SysQuery::range(FromDateTime, DateTimeUtil::maxValue()));
-                        break;
-                    case !FromDateTime && ToDateTime:
-                        qbrQueryStart.value(SysQuery::range(DateTimeUtil::minValue(), ToDateTime));
-                        qbrQueryEnd.value(SysQuery::range(DateTimeUtil::minValue(), ToDateTime));
-                        break;
+                    switch (true)
+                    {
+                        case fromDateTime && toDateTime:
+                            qbrQueryStart.value(SysQuery::range(fromDateTime, toDateTime));
+                            qbrQueryEnd.value(SysQuery::range(fromDateTime, toDateTime));
+                            break;
+                        case fromDateTime && !toDateTime:
+                            qbrQueryStart.value(SysQuery::range(fromDateTime, DateTimeUtil::maxValue()));
+                            qbrQueryEnd.value(SysQuery::range(fromDateTime, DateTimeUtil::maxValue()));
+                            break;
+                        case !fromDateTime && toDateTime:
+                            qbrQueryStart.value(SysQuery::range(DateTimeUtil::minValue(), toDateTime));
+                            qbrQueryEnd.value(SysQuery::range(DateTimeUtil::minValue(), toDateTime));
+                            break;
+                        default:
+                            qbrQueryStart.value(SysQuery::valueUnlimited());
+                            qbrQueryEnd.value(SysQuery::valueUnlimited());
+                            break;
+                    }
                 }
             }
+            else if (qbrQueryId)
+            {
+                qbrQueryId.value(queryIdRange);
+            }
+
             super();
         }
 
