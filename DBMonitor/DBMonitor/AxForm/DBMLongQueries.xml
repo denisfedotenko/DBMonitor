@@ -2,13 +2,6 @@
 <AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
 	<Name>DBMLongQueries</Name>
 	<SourceCode>
-		<Declaration xmlns=""><![CDATA[
-[Form]
-public class DBMLongQueries extends FormRun
-{
-    private int autoRefreshTimerHandle;
-}
-]]></Declaration>
 		<Methods xmlns="">
 			<Method>
 				<Name>classDeclaration</Name>
@@ -384,6 +377,7 @@ public class DBMLongQueries extends FormRun
 									i:nil="true" />
 								<DataSource>DBMLongQueries</DataSource>
 								<MenuItemName>DBMSQLText</MenuItemName>
+								<MultiSelect>No</MultiSelect>
 								<NeedsRecord>Yes</NeedsRecord>
 							</AxFormControl>
 							<AxFormControl xmlns=""
@@ -393,6 +387,7 @@ public class DBMLongQueries extends FormRun
 								<Type>Button</Type>
 								<FormControlExtension
 									i:nil="true" />
+								<MultiSelect>Yes</MultiSelect>
 								<NeedsRecord>Yes</NeedsRecord>
 								<Text>@DBMonitor:QueryPlan</Text>
 							</AxFormControl>
@@ -404,6 +399,7 @@ public class DBMLongQueries extends FormRun
 									i:nil="true" />
 								<DataSource>DBMLongQueries</DataSource>
 								<MenuItemName>DBMSQLQueryStatsForm</MenuItemName>
+								<MultiSelect>No</MultiSelect>
 								<NeedsRecord>Yes</NeedsRecord>
 								<Text>@DBMonitor:PlanCache</Text>
 							</AxFormControl>
@@ -415,6 +411,7 @@ public class DBMLongQueries extends FormRun
 									i:nil="true" />
 								<DataSource>DBMLongQueries</DataSource>
 								<MenuItemName>DBMSQLQueryStoreQuery</MenuItemName>
+								<MultiSelect>No</MultiSelect>
 								<NeedsRecord>Yes</NeedsRecord>
 							</AxFormControl>
 						</Controls>
@@ -702,7 +699,18 @@ public class DBMLongQueries extends FormRun
 						<FormControlExtension>
 							<Name>TimerControl</Name>
 							<ExtensionComponents />
-							<ExtensionProperties />
+							<ExtensionProperties>
+								<AxFormControlExtensionProperty>
+									<Name>interval</Name>
+									<Type>Int32</Type>
+									<Value>0</Value>
+								</AxFormControlExtensionProperty>
+								<AxFormControlExtensionProperty>
+									<Name>startOnFormCreation</Name>
+									<Type>Enum</Type>
+									<TypeName>NoYes</TypeName>
+								</AxFormControlExtensionProperty>
+							</ExtensionProperties>
 						</FormControlExtension>
 					</AxFormControl>
 				</Controls>

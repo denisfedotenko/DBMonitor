@@ -185,7 +185,7 @@ class DBMDBLockHistoryCleanup extends RunBaseBatch implements BatchRetryable
 			<Method>
 				<Name>description</Name>
 				<Source><![CDATA[
-    client server static ClassDescription description()
+    static ClassDescription description()
     {
         return "@DBMonitor:CleanupDBLockHistory";
     }
