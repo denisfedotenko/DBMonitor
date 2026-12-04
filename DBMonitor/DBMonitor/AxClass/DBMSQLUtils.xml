@@ -1264,6 +1264,107 @@ WHERE
 
 ]]></Source>
 			</Method>
+			<Method>
+				<Name>isLightweightQueryProfilingEnabled</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Checks whether the <c>LIGHTWEIGHT_QUERY_PROFILING</c> database scoped configuration is enabled for the current database.
+    /// </summary>
+    /// <returns>
+    /// true if <c>LIGHTWEIGHT_QUERY_PROFILING</c> is enabled; otherwise, false.
+    /// </returns>
+    public static boolean isLightweightQueryProfilingEnabled()
+    {
+        boolean isEnabled = false;
+        Connection connection = new Connection();
+        Statement statement;
+        ResultSet sqlResult;
+        str sqlQuery = "SELECT CAST(value AS INT) FROM sys.database_scoped_configurations WHERE name = N'LIGHTWEIGHT_QUERY_PROFILING';";
+
+        try
+        {
+            SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sqlQuery);
+            permission.assert();
+
+            statement = connection.createStatement();
+            sqlResult = statement.executeQueryWithParameters(sqlQuery, SqlParams::create());
+            if (sqlResult.next())
+            {
+                isEnabled = (sqlResult.getInt(1) == 1);
+            }
+
+            CodeAccessPermission::revertAssert();
+        }
+        finally
+        {
+            if (sqlResult)
+            {
+                sqlResult.close();
+            }
+            if (statement)
+            {
+                statement.close();
+            }
+            connection.finalize();
+        }
+
+        return isEnabled;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>toggleLightweightQueryProfiling</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Toggles the <c>LIGHTWEIGHT_QUERY_PROFILING</c> database scoped configuration for the current database.
+    /// Logs a warning when enabling about increased DB server CPU utilization.
+    /// </summary>
+    /// <returns>
+    /// true if <c>LIGHTWEIGHT_QUERY_PROFILING</c> is now enabled; false if it is now disabled.
+    /// </returns>
+    public static boolean toggleLightweightQueryProfiling()
+    {
+        boolean targetEnabled = !DBMSQLUtils::isLightweightQueryProfilingEnabled();
+        str stateKeyword = targetEnabled ? 'ON' : 'OFF';
+        str sqlStatementText = strFmt('ALTER DATABASE SCOPED CONFIGURATION SET LIGHTWEIGHT_QUERY_PROFILING = %1;', stateKeyword);
+
+        Connection connection = new Connection();
+        Statement statement;
+
+        try
+        {
+            SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sqlStatementText);
+            permission.assert();
+
+            statement = connection.createStatement();
+            statement.executeUpdateWithParameters(sqlStatementText, SqlParams::create());
+
+            CodeAccessPermission::revertAssert();
+        }
+        finally
+        {
+            if (statement)
+            {
+                statement.close();
+            }
+            connection.finalize();
+        }
+
+        if (targetEnabled)
+        {
+            warning("@DBMonitor:LightweightQueryProfilingEnabledWarning");
+        }
+        else
+        {
+            info("@DBMonitor:LightweightQueryProfilingDisabledInfo");
+        }
+
+        return targetEnabled;
+    }
+]]></Source>
+			</Method>
 		</Methods>
 	</SourceCode>
 </AxClass>

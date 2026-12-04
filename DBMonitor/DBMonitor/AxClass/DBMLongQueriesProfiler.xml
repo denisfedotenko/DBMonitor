@@ -568,14 +568,19 @@ public final class DBMLongQueriesProfiler
                 CAST(e.query('.') AS NVARCHAR(MAX)) AS EventXml
             FROM @TargetData.nodes('/RingBufferTarget/event') AS t(e)
             WHERE (@LastTimestamp = N'' OR e.value('@timestamp', 'nvarchar(40)') > @LastTimestamp)
-        )
+        ),
+        E1(N) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1),
+        E2(N) AS (SELECT 1 FROM E1 a, E1 b),
+        E4(N) AS (SELECT 1 FROM E2 a, E2 b),
+        Nums(N) AS (SELECT ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) FROM E4)
         SELECT
             ev.EventSeq,
             ev.EventTimestamp,
-            SUBSTRING(ev.EventXml, s.value, @ChunkSize) AS XmlChunk
+            SUBSTRING(ev.EventXml, ((n.N - 1) * @ChunkSize) + 1, @ChunkSize) AS XmlChunk
         FROM Events AS ev
-        CROSS APPLY GENERATE_SERIES(CAST(1 AS BIGINT), CAST(LEN(ev.EventXml) AS BIGINT), @ChunkSize) AS s
-        ORDER BY ev.EventSeq, s.value;
+        INNER JOIN Nums AS n
+            ON ((n.N - 1) * @ChunkSize) < LEN(ev.EventXml)
+        ORDER BY ev.EventSeq, n.N;
     END",
                 sessionsDmv,
                 targetsDmv,

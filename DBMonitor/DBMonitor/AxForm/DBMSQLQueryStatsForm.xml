@@ -100,6 +100,8 @@ public class DBMSQLQueryStatsForm extends FormRun
             QueryBuildDataSource qbds = DBMSQLQueryStats_ds.queryBuildDataSource();
             SysQuery::findOrCreateRange(qbds, fieldNum(DBMSQLQueryStats, QueryHash)).value(queryValue(callerQueryHash));
         }
+
+        ActualQueryPlan.enabled(DBMSQLUtils::isLightweightQueryProfilingEnabled());
     }
 ]]></Source>
 			</Method>
@@ -233,6 +235,27 @@ public class DBMSQLQueryStatsForm extends FormRun
             super();
             Filename fileName = strFmt('QPA%1.sqlplan', DBMSQLQueryStats.QueryPlanHash);
             File::SendStringAsFileToUser(DBMSQLUtils::getActualQueryPlan(DBMSQLQueryStats.PlanHandle),fileName);
+        }
+
+]]></Source>
+					</Method>
+				</Methods>
+			</Control>
+			<Control>
+				<Name>ToggleQueryProfiling</Name>
+				<Type>Button</Type>
+				<Methods>
+					<Method>
+						<Name>clicked</Name>
+						<Source><![CDATA[
+        /// <summary>
+        /// Toggles LIGHTWEIGHT_QUERY_PROFILING for the current database and updates ActualQueryPlan availability.
+        /// </summary>
+        public void clicked()
+        {
+            super();
+            boolean isEnabled = DBMSQLUtils::toggleLightweightQueryProfiling();
+            ActualQueryPlan.enabled(isEnabled);
         }
 
 ]]></Source>
@@ -628,12 +651,23 @@ public class DBMSQLQueryStatsForm extends FormRun
 							<AxFormControl xmlns=""
 								i:type="AxFormButtonControl">
 								<Name>ActualQueryPlan</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
 								<HelpText>@DBMonitor:DownloadActualPlanHelp</HelpText>
 								<Type>Button</Type>
 								<FormControlExtension
 									i:nil="true" />
 								<NeedsRecord>Yes</NeedsRecord>
 								<Text>@DBMonitor:DownloadActualPlanLabel</Text>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormButtonControl">
+								<Name>ToggleQueryProfiling</Name>
+								<HelpText>@DBMonitor:ToggleQueryProfilingHelp</HelpText>
+								<Type>Button</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<NeedsRecord>No</NeedsRecord>
+								<Text>@DBMonitor:ToggleQueryProfiling</Text>
 							</AxFormControl>
 							<AxFormControl xmlns=""
 								i:type="AxFormMenuFunctionButtonControl">
