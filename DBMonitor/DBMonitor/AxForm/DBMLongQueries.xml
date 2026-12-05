@@ -36,9 +36,11 @@ public class DBMLongQueries extends FormRun
         ProcessEvents.OnClicked += eventhandler(this.onProcessEventsClicked);
         QueryPlan.OnClicked += eventhandler(this.onQueryPlanClicked);
         DBMLongQueries_ds.OnSelectionChanged += eventhandler(this.onDataSourceSelectionChanged);
+        DBMLongQueries_ds.OnQueryExecuted += eventhandler(this.onDataSourceQueryExecuted);
 
         DBMLongQueriesProfiler::recover();
         element.updateButtonStates();
+        element.updateUnprocessedCount();
     }
 ]]></Source>
 			</Method>
@@ -142,6 +144,7 @@ public class DBMLongQueries extends FormRun
     {
         DBMLongQueriesProfiler::stop();
         element.updateButtonStates();
+        element.updateUnprocessedCount();
     }
 ]]></Source>
 			</Method>
@@ -189,6 +192,39 @@ public class DBMLongQueries extends FormRun
         info(strFmt("@DBMonitor:ProcessedEventsInfo", processedCount));
         DBMLongQueries_ds.research(true);
         element.updateButtonStates();
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onDataSourceQueryExecuted</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Refreshes the unprocessed events counter whenever the grid query is executed.
+    /// </summary>
+    /// <param name="_sender">The form data source.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onDataSourceQueryExecuted(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>updateUnprocessedCount</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Updates the static text displaying the number of unprocessed events currently in <c>DBMLongQueries</c>.
+    /// </summary>
+    private void updateUnprocessedCount()
+    {
+        DBMLongQueries unprocessedQueries;
+        select count(RecId) from unprocessedQueries
+            where unprocessedQueries.Processed == NoYes::No;
+
+        UnprocessedCountText.text(strFmt("@DBMonitor:UnprocessedEventsCount", unprocessedQueries.RecId));
     }
 ]]></Source>
 			</Method>
@@ -647,6 +683,27 @@ public class DBMLongQueries extends FormRun
 				</Controls>
 				<DataSource>DBMLongQueries</DataSource>
 				<Style>Tabular</Style>
+			</AxFormControl>
+			<AxFormControl xmlns=""
+				i:type="AxFormGroupControl">
+				<Name>UnprocessedStatusGroup</Name>
+				<Pattern>Custom</Pattern>
+				<Type>Group</Type>
+				<WidthMode>SizeToAvailable</WidthMode>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormStaticTextControl">
+						<Name>UnprocessedCountText</Name>
+						<AutoDeclaration>Yes</AutoDeclaration>
+						<Type>StaticText</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<Text></Text>
+					</AxFormControl>
+				</Controls>
+				<FrameType>None</FrameType>
 			</AxFormControl>
 		</Controls>
 	</Design>

@@ -73,6 +73,11 @@
 						</Elements>
 					</AxMenuElement>
 					<AxMenuElement xmlns=""
+						i:type="AxMenuElementMenuItem">
+						<Name>DBMLongQueries</Name>
+						<MenuItemName>DBMLongQueries</MenuItemName>
+					</AxMenuElement>
+					<AxMenuElement xmlns=""
 						i:type="AxMenuElementSubMenu">
 						<Name>Flights</Name>
 						<Label>@DBMonitor:Flights</Label>
@@ -134,6 +139,12 @@
 						i:type="AxMenuElementMenuItem">
 						<Name>DBMSysFlightingSync</Name>
 						<MenuItemName>DBMSysFlightingSync</MenuItemName>
+						<MenuItemType>Action</MenuItemType>
+					</AxMenuElement>
+					<AxMenuElement xmlns=""
+						i:type="AxMenuElementMenuItem">
+						<Name>DBMLongQueriesCleanup</Name>
+						<MenuItemName>DBMLongQueriesCleanup</MenuItemName>
 						<MenuItemType>Action</MenuItemType>
 					</AxMenuElement>
 				</Elements>

@@ -6,6 +6,8 @@
 /// <summary>
 /// Manages asynchronous SQL Server extended events profiling for slow queries using
 /// the <c>sqlserver.query_post_execution_plan_profile</c> event targeting <c>package0.ring_buffer</c>.
+/// Captures raw ring-buffer XML snapshots directly inside SQL Server into <c>DBMLongQueries</c>
+/// (<c>Processed = NoYes::No</c>), resets the ring buffer on each cycle, and parses snapshots on AOS on demand.
 /// </summary>
 public final class DBMLongQueriesProfiler
 {
@@ -14,8 +16,6 @@ public final class DBMLongQueriesProfiler
     private const int DefaultRingBufferMaxMemoryKb = 25600;
     private const int DefaultEventSessionMaxMemoryKb = 4096;
     private const int MicrosecondsPerMillisecond = 1000;
-    private const int SqlChunkChars = 250;
-    private const int ProcessCommitBatchSize = 100;
 }
 ]]></Declaration>
 		<Methods>
@@ -75,17 +75,11 @@ public final class DBMLongQueriesProfiler
 				<Source><![CDATA[
 
     /// <summary>
-    /// Asynchronous worker entry point spawned by <c>runAsync</c> to create, run, poll, and clean up the extended events session.
+    /// Asynchronous worker entry point spawned by <c>runAsync</c> to create, run, snapshot/reset, and clean up the extended events session.
     /// </summary>
-    /// <param name="_params">
-    /// Container holding [sessionName, thresholdMs].
-    /// </param>
-    /// <param name="_cancellationToken">
-    /// Cancellation token supplied by <c>runAsync</c>.
-    /// </param>
-    /// <returns>
-    /// An empty container.
-    /// </returns>
+    /// <param name="_params">Container holding [sessionName, thresholdMs].</param>
+    /// <param name="_cancellationToken">Cancellation token supplied by <c>runAsync</c>.</param>
+    /// <returns>An empty container.</returns>
     public static container runProfilerAsync(container _params, System.Threading.CancellationToken _cancellationToken)
     {
         DBMSQLEventSessionName sessionName;
@@ -115,18 +109,18 @@ public final class DBMLongQueriesProfiler
             utcdatetime startUtc = DateTimeUtil::utcNow();
             DBMSQLProfiler::setSessionStarted(sessionName, startUtc);
 
-            str lastEventTimestamp = '';
-
             while (true)
             {
                 sleep(updateFreqSec * 1000);
 
-                lastEventTimestamp = DBMLongQueriesProfiler::readRingBufferEvents(pollConnection, sessionName, isAzure, lastEventTimestamp);
-
                 int64 elapsedSeconds = DateTimeUtil::getDifference(DateTimeUtil::utcNow(), startUtc);
-                if (!DBMSQLProfiler::isTraceRunning()
+                boolean shouldStop = !DBMSQLProfiler::isTraceRunning()
                     || elapsedSeconds >= maxDurationSec
-                    || _cancellationToken.IsCancellationRequested)
+                    || _cancellationToken.IsCancellationRequested;
+
+                DBMLongQueriesProfiler::snapshotAndResetRingBuffer(pollConnection, sessionName, isAzure, !shouldStop);
+
+                if (shouldStop)
                 {
                     break;
                 }
@@ -201,13 +195,13 @@ public final class DBMLongQueriesProfiler
 
         /// <summary>
         /// Creates the SQL Server extended events session for <c>sqlserver.query_post_execution_plan_profile</c>
-        /// targeting a ring buffer and excluding the profiler's own polling SPID.
+        /// targeting <c>package0.ring_buffer</c> and excluding the profiler's own polling SPID.
         /// </summary>
         /// <param name="_sessionName">The extended event session name.</param>
         /// <param name="_thresholdUs">Minimum query duration in microseconds.</param>
         /// <param name="_ringBufferMaxMemoryKb">Maximum memory in KB for the ring_buffer target.</param>
         /// <param name="_sessionMaxMemoryKb">Maximum memory in KB for the event session dispatch buffer.</param>
-        /// <param name="_excludeSpid">SQL session ID (SPID) of the ring-buffer reader connection to exclude from tracing.</param>
+        /// <param name="_excludeSpid">SQL session ID (SPID) of the reader connection to exclude from tracing.</param>
         /// <param name="_isAzure">true when connected to Azure SQL Database; false for SQL Server.</param>
         private static void createEventSession(
             DBMSQLEventSessionName _sessionName,
@@ -480,255 +474,64 @@ public final class DBMLongQueriesProfiler
 ]]></Source>
 			</Method>
 			<Method>
-				<Name>getConnectionSpid</Name>
-				<Source><![CDATA[
-
-    /// <summary>
-    /// Returns the SQL Server session ID (@@SPID) for the specified connection so it can be excluded from tracing.
-    /// </summary>
-    /// <param name="_connection">The active SQL connection.</param>
-    /// <returns>The SQL Server SPID of the connection.</returns>
-    private static int getConnectionSpid(Connection _connection)
-    {
-        int spid = 0;
-        str sql = 'SELECT CAST(@@SPID AS INT);';
-        Statement statement;
-        ResultSet resultSet;
-
-        try
-        {
-            SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sql);
-            permission.assert();
-
-            statement = _connection.createStatement();
-            resultSet = statement.executeQueryWithParameters(sql, SqlParams::create());
-            if (resultSet.next())
-            {
-                spid = resultSet.getInt(1);
-            }
-
-            CodeAccessPermission::revertAssert();
-        }
-        finally
-        {
-            if (resultSet)
-            {
-                resultSet.close();
-            }
-            if (statement)
-            {
-                statement.close();
-            }
-        }
-
-        return spid;
-    }
-]]></Source>
-			</Method>
-			<Method>
-				<Name>readRingBufferEvents</Name>
-				<Source><![CDATA[
-
-        /// <summary>
-        /// Fetches only the event timestamp and raw event XML from the ring buffer in 500-byte (250 NVARCHAR char) chunks
-        /// (staying within the 512-byte ResultSet string limit) when <c>RingBufferTarget/@truncated</c> is not <c>1</c>,
-        /// and stores them as unprocessed records in <c>DBMLongQueries</c>.
-        /// </summary>
-        /// <param name="_connection">Dedicated polling SQL connection whose SPID is excluded from tracing.</param>
-        /// <param name="_sessionName">The extended event session name.</param>
-        /// <param name="_isAzure">true when connected to Azure SQL Database; false for SQL Server.</param>
-        /// <param name="_lastEventTimestamp">ISO-8601 timestamp string of the last previously fetched event.</param>
-        /// <returns>The updated ISO-8601 timestamp string of the newest fetched event.</returns>
-        private static str readRingBufferEvents(
-            Connection _connection,
-            DBMSQLEventSessionName _sessionName,
-            boolean _isAzure,
-            str _lastEventTimestamp)
-        {
-            str sessionsDmv = _isAzure ? 'sys.dm_xe_database_sessions' : 'sys.dm_xe_sessions';
-            str targetsDmv = _isAzure ? 'sys.dm_xe_database_session_targets' : 'sys.dm_xe_session_targets';
-
-            str sql = strFmt(@"
-    DECLARE @TargetData XML;
-    SELECT TOP 1 @TargetData = CAST(t.target_data AS XML)
-    FROM %1 AS s
-    INNER JOIN %2 AS t ON s.address = t.event_session_address
-    WHERE s.name = @SessionName
-      AND t.target_name = N'ring_buffer';
-
-    IF @TargetData IS NOT NULL
-       AND ISNULL(@TargetData.value('(/RingBufferTarget/@truncated)[1]', 'nvarchar(10)'), N'0') <> N'1'
-    BEGIN
-        DECLARE @ChunkSize BIGINT = %3;
-        ;WITH Events AS
-        (
-            SELECT
-                ROW_NUMBER() OVER (ORDER BY e.value('@timestamp', 'nvarchar(40)')) AS EventSeq,
-                e.value('@timestamp', 'nvarchar(40)') AS EventTimestamp,
-                CAST(e.query('.') AS NVARCHAR(MAX)) AS EventXml
-            FROM @TargetData.nodes('/RingBufferTarget/event') AS t(e)
-            WHERE (@LastTimestamp = N'' OR e.value('@timestamp', 'nvarchar(40)') > @LastTimestamp)
-        ),
-        E1(N) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1),
-        E2(N) AS (SELECT 1 FROM E1 a, E1 b),
-        E4(N) AS (SELECT 1 FROM E2 a, E2 b),
-        Nums(N) AS (SELECT ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) FROM E4)
-        SELECT
-            ev.EventSeq,
-            ev.EventTimestamp,
-            SUBSTRING(ev.EventXml, ((n.N - 1) * @ChunkSize) + 1, @ChunkSize) AS XmlChunk
-        FROM Events AS ev
-        INNER JOIN Nums AS n
-            ON ((n.N - 1) * @ChunkSize) < LEN(ev.EventXml)
-        ORDER BY ev.EventSeq, n.N;
-    END",
-                sessionsDmv,
-                targetsDmv,
-                SqlChunkChars);
-
-            str latestTimestamp = _lastEventTimestamp;
-            RecordInsertList insertList = new RecordInsertList(tableNum(DBMLongQueries));
-            boolean hasRows = false;
-            int64 currentEventSeq = 0;
-            str currentTsStr = '';
-            System.Text.StringBuilder xmlBuilder = new System.Text.StringBuilder();
-
-            Statement statement;
-            ResultSet resultSet;
-
-            try
-            {
-                Map sqlParams = SqlParams::create();
-                sqlParams.add('SessionName', _sessionName);
-                sqlParams.add('LastTimestamp', _lastEventTimestamp);
-
-                SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sql);
-                permission.assert();
-
-                statement = _connection.createStatement();
-                resultSet = statement.executeQueryWithParameters(sql, sqlParams);
-
-                while (resultSet.next())
-                {
-                    int64 eventSeq = resultSet.getInt64(1);
-                    str eventTsStr = resultSet.getString(2);
-                    str xmlChunk = resultSet.getString(3);
-
-                    if (eventSeq != currentEventSeq)
-                    {
-                        if (currentEventSeq != 0)
-                        {
-                            DBMLongQueries longQuery;
-                            longQuery.clear();
-                            longQuery.EventSessionName = _sessionName;
-                            longQuery.EventTimestamp = DBMLongQueriesProfiler::parseIsoTimestamp(currentTsStr);
-                            longQuery.ShowplanXml = xmlBuilder.ToString();
-                            longQuery.Processed = NoYes::No;
-                            insertList.add(longQuery);
-                            hasRows = true;
-                        }
-
-                        xmlBuilder.Clear();
-                        currentEventSeq = eventSeq;
-                        currentTsStr = eventTsStr;
-                        if (eventTsStr > latestTimestamp)
-                        {
-                            latestTimestamp = eventTsStr;
-                        }
-                    }
-
-                    xmlBuilder.Append(xmlChunk);
-                }
-
-                if (currentEventSeq != 0)
-                {
-                    DBMLongQueries longQuery;
-                    longQuery.clear();
-                    longQuery.EventSessionName = _sessionName;
-                    longQuery.EventTimestamp = DBMLongQueriesProfiler::parseIsoTimestamp(currentTsStr);
-                    longQuery.ShowplanXml = xmlBuilder.ToString();
-                    longQuery.Processed = NoYes::No;
-                    insertList.add(longQuery);
-                    hasRows = true;
-                }
-
-                CodeAccessPermission::revertAssert();
-            }
-            finally
-            {
-                if (resultSet)
-                {
-                    resultSet.close();
-                }
-                if (statement)
-                {
-                    statement.close();
-                }
-            }
-
-            if (hasRows)
-            {
-                ttsbegin;
-                insertList.insertDatabase();
-                ttscommit;
-            }
-
-            return latestTimestamp;
-        }
-]]></Source>
-			</Method>
-			<Method>
 				<Name>processUnprocessedEvents</Name>
 				<Source><![CDATA[
 
     /// <summary>
-    /// Reads all unprocessed <c>DBMLongQueries</c> records, validates their XML well-formedness on AOS,
-    /// deletes records with malformed XML, parses valid events to populate all fields and extract the clean Showplan XML,
-    /// marks them <c>Processed = NoYes::Yes</c>, and notifies the user if any events were dropped.
+    /// Reads all unprocessed raw ring-buffer XML snapshots from <c>DBMLongQueries</c> (<c>Processed == NoYes::No</c>),
+    /// validates well-formedness and <c>RingBufferTarget/@truncated</c> on AOS, parses each <c>&lt;event&gt;</c> into
+    /// a processed <c>DBMLongQueries</c> record, deletes the raw snapshot row, and warns if any snapshots were dropped.
     /// </summary>
-    /// <returns>The number of successfully processed records.</returns>
+    /// <returns>The total number of parsed query events inserted into <c>DBMLongQueries</c>.</returns>
     public static int processUnprocessedEvents()
     {
         int totalProcessed = 0;
         int totalDropped = 0;
-        int batchCount = 0;
-        DBMLongQueries longQuery;
+        DBMLongQueries snapshotRow;
 
-        ttsbegin;
-        while select forupdate longQuery
-            where longQuery.Processed == NoYes::No
+        while select forupdate snapshotRow
+            where snapshotRow.Processed == NoYes::No
         {
-            str rawEventXml = longQuery.ShowplanXml;
-            if (!DBMLongQueriesProfiler::isWellFormedXml(rawEventXml))
+            str rawSnapshotXml = snapshotRow.ShowplanXml;
+            DBMSQLEventSessionName sessionName = snapshotRow.EventSessionName;
+            boolean dropped = false;
+            RecordInsertList insertList = new RecordInsertList(tableNum(DBMLongQueries));
+            int parsedInSnapshot = 0;
+
+            if (!DBMLongQueriesProfiler::isWellFormedXml(rawSnapshotXml))
             {
-                longQuery.delete();
-                totalDropped++;
+                dropped = true;
             }
             else
             {
                 try
                 {
-                    DBMLongQueriesProfiler::parseEventXml(longQuery, rawEventXml);
-                    longQuery.Processed = NoYes::Yes;
-                    longQuery.update();
-                    totalProcessed++;
+                    parsedInSnapshot = DBMLongQueriesProfiler::parseRingBufferSnapshot(rawSnapshotXml, sessionName, insertList);
+                    if (parsedInSnapshot < 0)
+                    {
+                        dropped = true;
+                    }
                 }
                 catch
                 {
-                    longQuery.delete();
-                    totalDropped++;
+                    dropped = true;
                 }
             }
 
-            batchCount++;
-            if (batchCount >= ProcessCommitBatchSize)
+            ttsbegin;
+            if (!dropped && parsedInSnapshot > 0)
             {
-                ttscommit;
-                batchCount = 0;
-                ttsbegin;
+                insertList.insertDatabase();
+                totalProcessed += parsedInSnapshot;
+            }
+            snapshotRow.delete();
+            ttscommit;
+
+            if (dropped)
+            {
+                totalDropped++;
             }
         }
-        ttscommit;
 
         if (totalDropped > 0)
         {
@@ -736,76 +539,6 @@ public final class DBMLongQueriesProfiler
         }
 
         return totalProcessed;
-    }
-]]></Source>
-			</Method>
-			<Method>
-				<Name>parseEventXml</Name>
-				<Source><![CDATA[
-
-    /// <summary>
-    /// Parses a single captured <c>&lt;event&gt;</c> XML payload using <c>System.Xml.XmlReader</c>
-    /// and populates all fields on the target <c>DBMLongQueries</c> buffer.
-    /// </summary>
-    /// <param name="_longQuery">The target record buffer to populate.</param>
-    /// <param name="_rawEventXml">The raw &lt;event&gt; XML payload.</param>
-    private static void parseEventXml(DBMLongQueries _longQuery, str _rawEventXml)
-    {
-        _longQuery.ShowplanXml = '';
-
-        System.Xml.XmlReaderSettings settings = new System.Xml.XmlReaderSettings();
-        settings.DtdProcessing = System.Xml.DtdProcessing::Prohibit;
-        settings.IgnoreWhitespace = true;
-
-        using (System.IO.StringReader stringReader = new System.IO.StringReader(_rawEventXml))
-        {
-            using (System.Xml.XmlReader reader = System.Xml.XmlReader::Create(stringReader, settings))
-            {
-                if (!reader.ReadToFollowing('event'))
-                {
-                    return;
-                }
-
-                str eventTsStr = reader.GetAttribute('timestamp');
-                if (eventTsStr && !_longQuery.EventTimestamp)
-                {
-                    _longQuery.EventTimestamp = DBMLongQueriesProfiler::parseIsoTimestamp(eventTsStr);
-                }
-
-                using (System.Xml.XmlReader eventReader = reader.ReadSubtree())
-                {
-                    while (eventReader.Read())
-                    {
-                        if (eventReader.NodeType == System.Xml.XmlNodeType::Element
-                            && eventReader.Depth == 1
-                            && (eventReader.Name == 'data' || eventReader.Name == 'action'))
-                        {
-                            str fieldName = eventReader.GetAttribute('name');
-                            str valStr = '';
-                            str textStr = '';
-                            boolean isShowplan = (fieldName == 'showplan_xml');
-
-                            using (System.Xml.XmlReader fieldReader = eventReader.ReadSubtree())
-                            {
-                                while (fieldReader.Read())
-                                {
-                                    if (fieldReader.NodeType == System.Xml.XmlNodeType::Element && fieldReader.Name == 'value')
-                                    {
-                                        valStr = isShowplan ? fieldReader.ReadInnerXml() : fieldReader.ReadElementContentAsString();
-                                    }
-                                    if (fieldReader.NodeType == System.Xml.XmlNodeType::Element && fieldReader.Name == 'text')
-                                    {
-                                        textStr = fieldReader.ReadElementContentAsString();
-                                    }
-                                }
-                            }
-
-                            DBMLongQueriesProfiler::assignEventField(_longQuery, fieldName, valStr, textStr);
-                        }
-                    }
-                }
-            }
-        }
     }
 ]]></Source>
 			</Method>
@@ -987,6 +720,244 @@ public final class DBMLongQueriesProfiler
         {
             return false;
         }
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>getConnectionSpid</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Returns the SQL Server session ID (@@SPID) for the specified connection so it can be excluded from tracing.
+    /// </summary>
+    /// <param name="_connection">The active SQL connection.</param>
+    /// <returns>The SQL Server SPID of the connection.</returns>
+    private static int getConnectionSpid(Connection _connection)
+    {
+        int spid = 0;
+        str sql = 'SELECT CAST(@@SPID AS INT);';
+        Statement statement;
+        ResultSet resultSet;
+
+        try
+        {
+            SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sql);
+            permission.assert();
+
+            statement = _connection.createStatement();
+            resultSet = statement.executeQueryWithParameters(sql, SqlParams::create());
+            if (resultSet.next())
+            {
+                spid = resultSet.getInt(1);
+            }
+
+            CodeAccessPermission::revertAssert();
+        }
+        finally
+        {
+            if (resultSet)
+            {
+                resultSet.close();
+            }
+            if (statement)
+            {
+                statement.close();
+            }
+        }
+
+        return spid;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>snapshotAndResetRingBuffer</Name>
+				<Source><![CDATA[
+
+        /// <summary>
+        /// Creates an unprocessed stub record in <c>DBMLongQueries</c>, copies raw <c>ring_buffer</c> XML into its
+        /// <c>ShowplanXml</c> memo field directly inside SQL Server (without SQL XML parsing or LOB network transfer),
+        /// and resets the ring buffer (<c>STOP</c> then <c>START</c>) when events were captured.
+        /// </summary>
+        /// <param name="_connection">Dedicated SQL connection whose SPID is excluded from tracing.</param>
+        /// <param name="_sessionName">The extended event session name.</param>
+        /// <param name="_isAzure">true when connected to Azure SQL Database; false for SQL Server.</param>
+        /// <param name="_restartAfterReset">true to restart the event session after stopping it; false when shutting down.</param>
+        private static void snapshotAndResetRingBuffer(
+            Connection _connection,
+            DBMSQLEventSessionName _sessionName,
+            boolean _isAzure,
+            boolean _restartAfterReset)
+        {
+            DBMLongQueries snapshotRow;
+            ttsbegin;
+            snapshotRow.clear();
+            snapshotRow.EventSessionName = _sessionName;
+            snapshotRow.EventTimestamp = DateTimeUtil::utcNow();
+            snapshotRow.Processed = NoYes::No;
+            snapshotRow.insert();
+            ttscommit;
+
+            RecId snapshotRecId = snapshotRow.RecId;
+            int rowsUpdated = 0;
+
+            str sessionsDmv = _isAzure ? 'sys.dm_xe_database_sessions' : 'sys.dm_xe_sessions';
+            str targetsDmv = _isAzure ? 'sys.dm_xe_database_session_targets' : 'sys.dm_xe_session_targets';
+            DictTable dictTable = new DictTable(tableNum(DBMLongQueries));
+            str sqlTableName = dictTable.name(DbBackend::Sql);
+            str sqlShowplanCol = new DictField(tableNum(DBMLongQueries), fieldNum(DBMLongQueries, ShowplanXml)).name(DbBackend::Sql);
+            str sqlRecIdCol = new DictField(tableNum(DBMLongQueries), fieldNum(DBMLongQueries, RecId)).name(DbBackend::Sql);
+
+            str sql = strFmt(@"
+    UPDATE %1
+    SET %2 = t.target_data
+    FROM %3 AS s
+    INNER JOIN %4 AS t ON s.address = t.event_session_address
+    WHERE %1.%5 = @SnapshotRecId
+      AND s.name = @SessionName
+      AND t.target_name = N'ring_buffer'
+      AND t.target_data IS NOT NULL
+      AND CHARINDEX(N'<event ', t.target_data) > 0;",
+                sqlTableName,
+                sqlShowplanCol,
+                sessionsDmv,
+                targetsDmv,
+                sqlRecIdCol);
+
+            Statement statement;
+            try
+            {
+                Map sqlParams = SqlParams::create();
+                sqlParams.add('SnapshotRecId', snapshotRecId);
+                sqlParams.add('SessionName', _sessionName);
+
+                SqlStatementExecutePermission permission = new SqlStatementExecutePermission(sql);
+                permission.assert();
+
+                statement = _connection.createStatement();
+                rowsUpdated = statement.executeUpdateWithParameters(sql, sqlParams);
+
+                CodeAccessPermission::revertAssert();
+            }
+            finally
+            {
+                if (statement)
+                {
+                    statement.close();
+                }
+            }
+
+            if (rowsUpdated == 0)
+            {
+                ttsbegin;
+                delete_from snapshotRow
+                    where snapshotRow.RecId == snapshotRecId;
+                ttscommit;
+                return;
+            }
+
+            if (_restartAfterReset)
+            {
+                DBMLongQueriesProfiler::alterEventSessionState(_sessionName, _isAzure, false);
+                DBMLongQueriesProfiler::alterEventSessionState(_sessionName, _isAzure, true);
+            }
+        }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>parseRingBufferSnapshot</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Parses a full <c>&lt;RingBufferTarget&gt;</c> XML snapshot on AOS using <c>System.Xml.XmlReader</c>
+    /// and adds each parsed <c>DBMLongQueries</c> record (<c>Processed = NoYes::Yes</c>) to <paramref name="_insertList"/>.
+    /// </summary>
+    /// <param name="_rawSnapshotXml">The raw <c>&lt;RingBufferTarget&gt;</c> XML payload.</param>
+    /// <param name="_sessionName">The extended event session name.</param>
+    /// <param name="_insertList">Target <c>RecordInsertList</c> to receive parsed records.</param>
+    /// <returns>The number of parsed events, or <c>-1</c> if the ring buffer target was truncated (<c>truncated="1"</c>).</returns>
+    private static int parseRingBufferSnapshot(
+        str _rawSnapshotXml,
+        DBMSQLEventSessionName _sessionName,
+        RecordInsertList _insertList)
+    {
+        int parsedCount = 0;
+
+        System.Xml.XmlReaderSettings settings = new System.Xml.XmlReaderSettings();
+        settings.DtdProcessing = System.Xml.DtdProcessing::Prohibit;
+        settings.IgnoreWhitespace = true;
+
+        using (System.IO.StringReader stringReader = new System.IO.StringReader(_rawSnapshotXml))
+        {
+            using (System.Xml.XmlReader reader = System.Xml.XmlReader::Create(stringReader, settings))
+            {
+                if (reader.ReadToFollowing('RingBufferTarget'))
+                {
+                    if (reader.GetAttribute('truncated') == '1')
+                    {
+                        return -1;
+                    }
+                }
+                else
+                {
+                    return -1;
+                }
+
+                if (reader.ReadToFollowing('event'))
+                {
+                    do
+                    {
+                        str eventTsStr = reader.GetAttribute('timestamp');
+
+                        DBMLongQueries longQuery;
+                        longQuery.clear();
+                        longQuery.EventSessionName = _sessionName;
+                        longQuery.EventTimestamp = eventTsStr
+                            ? DBMLongQueriesProfiler::parseIsoTimestamp(eventTsStr)
+                            : DateTimeUtil::utcNow();
+                        longQuery.Processed = NoYes::Yes;
+
+                        using (System.Xml.XmlReader eventReader = reader.ReadSubtree())
+                        {
+                            while (eventReader.Read())
+                            {
+                                if (eventReader.NodeType == System.Xml.XmlNodeType::Element
+                                    && eventReader.Depth == 1
+                                    && (eventReader.Name == 'data' || eventReader.Name == 'action'))
+                                {
+                                    str fieldName = eventReader.GetAttribute('name');
+                                    str valStr = '';
+                                    str textStr = '';
+                                    boolean isShowplan = (fieldName == 'showplan_xml');
+
+                                    using (System.Xml.XmlReader fieldReader = eventReader.ReadSubtree())
+                                    {
+                                        while (fieldReader.Read())
+                                        {
+                                            if (fieldReader.NodeType == System.Xml.XmlNodeType::Element && fieldReader.Name == 'value')
+                                            {
+                                                valStr = isShowplan ? fieldReader.ReadInnerXml() : fieldReader.ReadElementContentAsString();
+                                            }
+                                            if (fieldReader.NodeType == System.Xml.XmlNodeType::Element && fieldReader.Name == 'text')
+                                            {
+                                                textStr = fieldReader.ReadElementContentAsString();
+                                            }
+                                        }
+                                    }
+
+                                    DBMLongQueriesProfiler::assignEventField(longQuery, fieldName, valStr, textStr);
+                                }
+                            }
+                        }
+
+                        _insertList.add(longQuery);
+                        parsedCount++;
+                    }
+                    while (reader.ReadToNextSibling('event'));
+                }
+            }
+        }
+
+        return parsedCount;
     }
 ]]></Source>
 			</Method>

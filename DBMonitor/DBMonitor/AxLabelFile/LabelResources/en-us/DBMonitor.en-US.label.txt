@@ -2,6 +2,8 @@
 APRCModeLabel=APRC Mode
 AutoRefresh=Auto refresh
 AutoRefreshHelp=Automatically refresh the captured queries at the configured trace update frequency.
+CleanupLongQueries=Cleanup long queries
+CleanupLongQueriesHelp=Delete captured long-running queries older than the specified number of days.
 ClearAllHintsHelp=Clears all hints, associated with the query
 ClearAllHintsLabel=Clear all
 ClearCacheHelp=Remove all saved plans from the plan cache; Expect higher server CPU Usage in the next 2-3 minutes due to the query recompilation
@@ -649,6 +651,7 @@ TraceUpdateFrequencyRangeError=Trace update frequency must be between %1 and %2 
 TuningRecommendations=Tuning recommendations
 unforcePlanHelp=Unforces plan with the stored proc sp_query_store_unforce_plan
 unforcePlanLabel=Unforce plan
+UnprocessedEventsCount=Unprocessed snapshots: %1
 UpdateStatistics=Updates table statistic for the tables in the query
 UsedMemoryKb=Used memory (KB)
 ActivateDBResourceMon=Activate DB Resource monitor
