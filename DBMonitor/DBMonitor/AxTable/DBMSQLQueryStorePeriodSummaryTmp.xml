@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMSQLQueryStorePeriodSummaryTmp</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// TempDB table holding Query Store execution summaries aggregated for a user-selected time period.
+/// </summary>
+public class DBMSQLQueryStorePeriodSummaryTmp extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>populateForPeriod</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Populates the TempDB buffer with per-query execution totals and weighted averages for the specified UTC period.
+    /// </summary>
+    /// <param name="_summaryTmp">
+    /// The TempDB table instance to populate.
+    /// </param>
+    /// <param name="_fromDateTime">
+    /// Optional start of the selected period (UTC).
+    /// </param>
+    /// <param name="_toDateTime">
+    /// Optional end of the selected period (UTC).
+    /// </param>
+    public static void populateForPeriod(
+        DBMSQLQueryStorePeriodSummaryTmp _summaryTmp,
+        utcdatetime _fromDateTime,
+        utcdatetime _toDateTime)
+    {
+        DBMSQLQueryStorePlan plan;
+        DBMSQLQueryStoreRuntimeStats runtimeStats;
+        DBMSQLQueryStoreRuntimeStatsInterval interval;
+
+        delete_from _summaryTmp;
+
+        if (_fromDateTime && _toDateTime)
+        {
+            insert_recordset _summaryTmp
+            (
+                QueryId,
+                CountExecutions,
+                TotalDuration,
+                TotalCpuTime,
+                TotalLogicalIoReads,
+                TotalLogicalIoWrites,
+                TotalRowcount,
+                TotalNumPhysicalIoReads,
+                TotalClrTime,
+                TotalDop,
+                TotalLogBytesUsed,
+                TotalPhysicalIoReads,
+                TotalQueryMaxUsedMemory,
+                TotalTempdbSpaceUsed
+            )
+            select QueryId from plan
+                group by plan.QueryId
+                join sum(CountExecutions),
+                    sum(TotalDuration),
+                    sum(TotalCpuTime),
+                    sum(TotalLogicalIoReads),
+                    sum(TotalLogicalIoWrites),
+                    sum(TotalRowcount),
+                    sum(TotalNumPhysicalIoReads),
+                    sum(TotalClrTime),
+                    sum(TotalDop),
+                    sum(TotalLogBytesUsed),
+                    sum(TotalPhysicalIoReads),
+                    sum(TotalQueryMaxUsedMemory),
+                    sum(TotalTempdbSpaceUsed)
+                from runtimeStats
+                    where runtimeStats.PlanId == plan.PlanId
+                exists join interval
+                    where interval.RuntimeStatsIntervalId == runtimeStats.RuntimeStatsIntervalId
+                        && interval.EndTime >= _fromDateTime
+                        && interval.StartTime <= _toDateTime;
+        }
+        else if (_fromDateTime)
+        {
+            insert_recordset _summaryTmp
+            (
+                QueryId,
+                CountExecutions,
+                TotalDuration,
+                TotalCpuTime,
+                TotalLogicalIoReads,
+                TotalLogicalIoWrites,
+                TotalRowcount,
+                TotalNumPhysicalIoReads,
+                TotalClrTime,
+                TotalDop,
+                TotalLogBytesUsed,
+                TotalPhysicalIoReads,
+                TotalQueryMaxUsedMemory,
+                TotalTempdbSpaceUsed
+            )
+            select QueryId from plan
+                group by plan.QueryId
+                join sum(CountExecutions),
+                    sum(TotalDuration),
+                    sum(TotalCpuTime),
+                    sum(TotalLogicalIoReads),
+                    sum(TotalLogicalIoWrites),
+                    sum(TotalRowcount),
+                    sum(TotalNumPhysicalIoReads),
+                    sum(TotalClrTime),
+                    sum(TotalDop),
+                    sum(TotalLogBytesUsed),
+                    sum(TotalPhysicalIoReads),
+                    sum(TotalQueryMaxUsedMemory),
+                    sum(TotalTempdbSpaceUsed)
+                from runtimeStats
+                    where runtimeStats.PlanId == plan.PlanId
+                exists join interval
+                    where interval.RuntimeStatsIntervalId == runtimeStats.RuntimeStatsIntervalId
+                        && interval.EndTime >= _fromDateTime;
+        }
+        else if (_toDateTime)
+        {
+            insert_recordset _summaryTmp
+            (
+                QueryId,
+                CountExecutions,
+                TotalDuration,
+                TotalCpuTime,
+                TotalLogicalIoReads,
+                TotalLogicalIoWrites,
+                TotalRowcount,
+                TotalNumPhysicalIoReads,
+                TotalClrTime,
+                TotalDop,
+                TotalLogBytesUsed,
+                TotalPhysicalIoReads,
+                TotalQueryMaxUsedMemory,
+                TotalTempdbSpaceUsed
+            )
+            select QueryId from plan
+                group by plan.QueryId
+                join sum(CountExecutions),
+                    sum(TotalDuration),
+                    sum(TotalCpuTime),
+                    sum(TotalLogicalIoReads),
+                    sum(TotalLogicalIoWrites),
+                    sum(TotalRowcount),
+                    sum(TotalNumPhysicalIoReads),
+                    sum(TotalClrTime),
+                    sum(TotalDop),
+                    sum(TotalLogBytesUsed),
+                    sum(TotalPhysicalIoReads),
+                    sum(TotalQueryMaxUsedMemory),
+                    sum(TotalTempdbSpaceUsed)
+                from runtimeStats
+                    where runtimeStats.PlanId == plan.PlanId
+                exists join interval
+                    where interval.RuntimeStatsIntervalId == runtimeStats.RuntimeStatsIntervalId
+                        && interval.StartTime <= _toDateTime;
+        }
+        else
+        {
+            insert_recordset _summaryTmp
+            (
+                QueryId,
+                CountExecutions,
+                TotalDuration,
+                TotalCpuTime,
+                TotalLogicalIoReads,
+                TotalLogicalIoWrites,
+                TotalRowcount,
+                TotalNumPhysicalIoReads,
+                TotalClrTime,
+                TotalDop,
+                TotalLogBytesUsed,
+                TotalPhysicalIoReads,
+                TotalQueryMaxUsedMemory,
+                TotalTempdbSpaceUsed
+            )
+            select QueryId from plan
+                group by plan.QueryId
+                join sum(CountExecutions),
+                    sum(TotalDuration),
+                    sum(TotalCpuTime),
+                    sum(TotalLogicalIoReads),
+                    sum(TotalLogicalIoWrites),
+                    sum(TotalRowcount),
+                    sum(TotalNumPhysicalIoReads),
+                    sum(TotalClrTime),
+                    sum(TotalDop),
+                    sum(TotalLogBytesUsed),
+                    sum(TotalPhysicalIoReads),
+                    sum(TotalQueryMaxUsedMemory),
+                    sum(TotalTempdbSpaceUsed)
+                from runtimeStats
+                    where runtimeStats.PlanId == plan.PlanId;
+        }
+
+        update_recordset _summaryTmp
+            setting
+                AvgDuration = _summaryTmp.TotalDuration / _summaryTmp.CountExecutions,
+                AvgCpuTime = _summaryTmp.TotalCpuTime / _summaryTmp.CountExecutions,
+                AvgLogicalIoReads = _summaryTmp.TotalLogicalIoReads / _summaryTmp.CountExecutions,
+                AvgLogicalIoWrites = _summaryTmp.TotalLogicalIoWrites / _summaryTmp.CountExecutions,
+                AvgRowcount = _summaryTmp.TotalRowcount / _summaryTmp.CountExecutions,
+                AvgNumPhysicalIoReads = _summaryTmp.TotalNumPhysicalIoReads / _summaryTmp.CountExecutions,
+                AvgClrTime = _summaryTmp.TotalClrTime / _summaryTmp.CountExecutions,
+                AvgDop = _summaryTmp.TotalDop / _summaryTmp.CountExecutions,
+                AvgLogBytesUsed = _summaryTmp.TotalLogBytesUsed / _summaryTmp.CountExecutions,
+                AvgPhysicalIoReads = _summaryTmp.TotalPhysicalIoReads / _summaryTmp.CountExecutions,
+                AvgQueryMaxUsedMemory = _summaryTmp.TotalQueryMaxUsedMemory / _summaryTmp.CountExecutions,
+                AvgTempdbSpaceUsed = _summaryTmp.TotalTempdbSpaceUsed / _summaryTmp.CountExecutions
+            where _summaryTmp.CountExecutions > 0;
+    }
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<Label>@DBMonitor:QueryStoreExt</Label>
+	<ClusteredIndex>QueryIdIdx</ClusteredIndex>
+	<Modules>SystemAdministration</Modules>
+	<PrimaryIndex>QueryIdIdx</PrimaryIndex>
+	<ReplacementKey>QueryIdIdx</ReplacementKey>
+	<SaveDataPerCompany>No</SaveDataPerCompany>
+	<TableType>TempDB</TableType>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>QueryId</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>QueryId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CountExecutions</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>TotalDuration</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>AvgDuration</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>QueryId</Name>
+			<ExtendedDataType>DBMSQLQueryStoreQueryId</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>CountExecutions</Name>
+			<ExtendedDataType>DBMSQLQueryStoreCountExecutions</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalDuration</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalDuration</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalCpuTime</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalCpuTime</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalLogicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalLogicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalLogicalIoWrites</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalLogicalIoWrites</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalRowcount</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalRowcount</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalNumPhysicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalNumPhysicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalClrTime</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalClrTime</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalDop</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalDop</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalLogBytesUsed</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalLogBytesUsed</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalPhysicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalPhysicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalQueryMaxUsedMemory</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalQueryMaxUsedMemory</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>TotalTempdbSpaceUsed</Name>
+			<ExtendedDataType>DBMSQLQueryStoreTotalTempdbSpaceUsed</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgDuration</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgDuration</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgCpuTime</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgCpuTime</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgLogicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgLogicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgLogicalIoWrites</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgLogicalIoWrites</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgRowcount</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgRowcount</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgNumPhysicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgNumPhysicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgClrTime</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgClrTime</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgDop</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgDop</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgLogBytesUsed</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgLogBytesUsed</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgPhysicalIoReads</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgPhysicalIoReads</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgQueryMaxUsedMemory</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgQueryMaxUsedMemory</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AvgTempdbSpaceUsed</Name>
+			<ExtendedDataType>DBMSQLQueryStoreAvgTempdbSpaceUsed</ExtendedDataType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>QueryIdIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>QueryId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

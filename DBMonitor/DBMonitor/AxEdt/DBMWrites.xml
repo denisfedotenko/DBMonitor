@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMWrites</Name>
-	<Label>@DBMSQLMon:Writes</Label>
+	<Label>@DBMonitor:Writes</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -22,8 +22,8 @@ public class DBMUpdateTableStatisticsContract implements SysOperationInitializab
 			<Method>
 				<Name>parmTables</Name>
 				<Source><![CDATA[
-    [DataMember,  SysOperationLabel("@DBMUpdateTableStats:ListOfTablesLabel"),
-        SysOperationHelpText("@DBMUpdateTableStats:ListOfTablesHelp"),
+    [DataMember,  SysOperationLabel("@DBMonitor:ListOfTablesLabel"),
+        SysOperationHelpText("@DBMonitor:ListOfTablesHelp"),
         AifCollectionTypeAttribute("_tables", Types::String),
         AifCollectionTypeAttribute("return", Types::String)]
     public Set parmTables(Set _tables = tables)
@@ -103,7 +103,7 @@ public class DBMUpdateTableStatisticsContract implements SysOperationInitializab
         boolean ret=true;
         if (ret && (tables.elements() == 0))
         {
-            ret = checkFailed("@DBMUpdateTableStats:TableListIsEmpty");
+            ret = checkFailed("@DBMonitor:TableListIsEmpty");
         }
         return ret;
     }

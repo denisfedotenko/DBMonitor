@@ -3,8 +3,8 @@
 	i:type="AxEdtReal">
 	<Name>DBMSQLDataIOPercent</Name>
 	<Extends>Percent</Extends>
-	<HelpText>@DBMLockMonitor:DataIoPercentHelp</HelpText>
-	<Label>@DBMLockMonitor:DataIoPercentLabel</Label>
+	<HelpText>@DBMonitor:DataIOPercentHelp</HelpText>
+	<Label>@DBMonitor:DataIoPercentLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtUtcDateTime">
 	<Name>DBMSQLStatsLastExecutionTime</Name>
-	<Label>@DBMSQLStats:LastExecutionTime</Label>
-	<HelpText>@DBMSQLStats:LastExecutionTimeHelp</HelpText>
+	<Label>@DBMonitor:LastExecutionTime</Label>
+	<HelpText>@DBMonitor:LastExecutionTimeHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSQLUserContext</Name>
-	<HelpText>@DBMLockMonitor:userContextHelp</HelpText>
-	<Label>@DBMLockMonitor:userContextLabel</Label>
+	<HelpText>@DBMonitor:userContextHelp</HelpText>
+	<Label>@DBMonitor:userContextLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

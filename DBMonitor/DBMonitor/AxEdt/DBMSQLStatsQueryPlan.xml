@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSQLStatsQueryPlan</Name>
-	<Label>@DBMSQLStats:QueryPlan</Label>
-	<HelpText>@DBMSQLStats:QueryPlanHelp</HelpText>
+	<Label>@DBMonitor:QueryPlan</Label>
+	<HelpText>@DBMonitor:QueryPlanHelp</HelpText>
     <StringSize>-1</StringSize>
 	<ArrayElements />
 	<Relations />

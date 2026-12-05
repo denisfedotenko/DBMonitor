@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgColumnstoreSegmentReads</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgColumnstoreSegmentReads</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgColumnstoreSegmentReadsHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgColumnstoreSegmentReads</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgColumnstoreSegmentReadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

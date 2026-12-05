@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMLongQueries</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Stores long-running SQL queries captured from the sqlserver.query_post_execution_plan_profile extended event.
+/// </summary>
+public class DBMLongQueries extends common
+{
+}
+]]></Declaration>
+		<Methods />
+	</SourceCode>
+	<Label>@DBMonitor:DBMLongQueries</Label>
+	<TableGroup>Transaction</TableGroup>
+	<TitleField1>EventSessionName</TitleField1>
+	<TitleField2>EventTimestamp</TitleField2>
+	<ClusteredIndex>SessionTimestampIdx</ClusteredIndex>
+	<CreatedDateTime>Yes</CreatedDateTime>
+	<Modules>SystemAdministration</Modules>
+	<SaveDataPerCompany>No</SaveDataPerCompany>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>EventSessionName</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Duration</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CpuTime</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>EventSessionName</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SessionId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Duration</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CpuTime</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ObjectName</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SqlText</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>EventSessionName</Name>
+			<ExtendedDataType>DBMSQLEventSessionName</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldUtcDateTime">
+			<Name>EventTimestamp</Name>
+			<ExtendedDataType>UTCTimestamp</ExtendedDataType>
+			<Label>@DBMonitor:EventTimestamp</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>SessionId</Name>
+			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>SqlText</Name>
+			<ExtendedDataType>DBMSQLText</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Username</Name>
+			<ExtendedDataType>DBMSQLLoginName</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ClientAppName</Name>
+			<ExtendedDataType>DBMSQLProgramName</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ClientHostname</Name>
+			<ExtendedDataType>DBMSQLHostName</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>DatabaseName</Name>
+			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
+			<Label>@DBMonitor:DatabaseName</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>QueryHash</Name>
+			<ExtendedDataType>DBMSQLStatsQueryHash</ExtendedDataType>
+			<Label>@DBMonitor:QueryHash</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>QueryPlanHash</Name>
+			<ExtendedDataType>DBMSQLStatsQueryPlanHash</ExtendedDataType>
+			<Label>@DBMonitor:QueryPlanHash</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>SourceDatabaseId</Name>
+			<ExtendedDataType>Integer</ExtendedDataType>
+			<Label>@DBMonitor:SourceDatabaseId</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>ObjectId</Name>
+			<ExtendedDataType>Integer</ExtendedDataType>
+			<Label>@DBMonitor:ObjectId</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ObjectType</Name>
+			<ExtendedDataType>DBMSQLObjectType</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ObjectName</Name>
+			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
+			<Label>@DBMonitor:ObjectName</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>CpuTime</Name>
+			<ExtendedDataType>DBMSQLMicroseconds</ExtendedDataType>
+			<Label>@DBMonitor:CpuTimeUs</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>Duration</Name>
+			<ExtendedDataType>DBMSQLMicroseconds</ExtendedDataType>
+			<Label>@DBMonitor:DurationUs</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>EstimatedRows</Name>
+			<ExtendedDataType>DBMSQLEstimatedCount</ExtendedDataType>
+			<Label>@DBMonitor:EstimatedRows</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>EstimatedCost</Name>
+			<ExtendedDataType>DBMSQLEstimatedCount</ExtendedDataType>
+			<Label>@DBMonitor:EstimatedCost</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>SerialIdealMemoryKb</Name>
+			<ExtendedDataType>DBMSQLMemoryKb</ExtendedDataType>
+			<Label>@DBMonitor:SerialIdealMemoryKb</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>RequestedMemoryKb</Name>
+			<ExtendedDataType>DBMSQLMemoryKb</ExtendedDataType>
+			<Label>@DBMonitor:RequestedMemoryKb</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>UsedMemoryKb</Name>
+			<ExtendedDataType>DBMSQLMemoryKb</ExtendedDataType>
+			<Label>@DBMonitor:UsedMemoryKb</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>IdealMemoryKb</Name>
+			<ExtendedDataType>DBMSQLMemoryKb</ExtendedDataType>
+			<Label>@DBMonitor:IdealMemoryKb</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt64">
+			<Name>GrantedMemoryKb</Name>
+			<ExtendedDataType>DBMSQLMemoryKb</ExtendedDataType>
+			<Label>@DBMonitor:GrantedMemoryKb</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>Dop</Name>
+			<ExtendedDataType>Integer</ExtendedDataType>
+			<Label>@DBMonitor:Dop</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>NestLevel</Name>
+			<ExtendedDataType>Integer</ExtendedDataType>
+			<Label>@DBMonitor:NestLevel</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ShowplanXml</Name>
+			<ExtendedDataType>DBMSQLStatsQueryPlan</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>Processed</Name>
+			<Label>@DBMonitor:Processed</Label>
+			<EnumType>NoYes</EnumType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>SessionTimestampIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>EventSessionName</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>ProcessedIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>Processed</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>EventTimestampIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>EventTimestamp</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

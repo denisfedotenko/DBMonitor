@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsPlanGenerationNum</Name>
-	<Label>@DBMSQLStats:PlanGenerationNum</Label>
-	<HelpText>@DBMSQLStats:PlanGenerationNumHelp</HelpText>
+	<Label>@DBMonitor:PlanGenerationNum</Label>
+	<HelpText>@DBMonitor:PlanGenerationNumHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

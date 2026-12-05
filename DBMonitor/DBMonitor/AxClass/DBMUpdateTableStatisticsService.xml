@@ -54,7 +54,7 @@ public class DBMUpdateTableStatisticsService extends SysOperationServiceBase
         perm.assert();
         statement.executeUpdateWithParameters(statementText,SqlParams::create());
         CodeAccessPermission::revertAssert();
-        Info(strFmt("@DBMUpdateTableStats:StatisticsWereUpdated",
+        Info(strFmt("@DBMonitor:StatisticsWereUpdated",
                     _tableName,
             time2Str(DateTimeUtil::getDifference(DateTimeUtil::getSystemDateTime(),startTime),TimeSeparator::Colon,TimeFormat::Hour24)));
     }

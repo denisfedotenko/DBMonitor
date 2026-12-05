@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsTotalPhysicalReads</Name>
-	<Label>@DBMSQLStats:TotalPhysicalReads</Label>
-	<HelpText>@DBMSQLStats:TotalPhysicalReadsHelp</HelpText>
+	<Label>@DBMonitor:TotalPhysicalReads</Label>
+	<HelpText>@DBMonitor:TotalPhysicalReadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

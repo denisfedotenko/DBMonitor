@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMinColumnstoreSegmentSkips</Name>
-	<Label>@DBMSQLStats:MinColumnstoreSegmentSkips</Label>
-	<HelpText>@DBMSQLStats:MinColumnstoreSegmentSkipsHelp</HelpText>
+	<Label>@DBMonitor:MinColumnstoreSegmentSkips</Label>
+	<HelpText>@DBMonitor:MinColumnstoreSegmentSkipsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

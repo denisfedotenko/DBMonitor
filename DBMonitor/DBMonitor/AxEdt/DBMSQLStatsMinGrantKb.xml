@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMinGrantKb</Name>
-	<Label>@DBMSQLStats:MinGrantKb</Label>
-	<HelpText>@DBMSQLStats:MinGrantKbHelp</HelpText>
+	<Label>@DBMonitor:MinGrantKb</Label>
+	<HelpText>@DBMonitor:MinGrantKbHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

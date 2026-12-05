@@ -263,6 +263,7 @@ __pycache__/
 bin/
 resources/
 XppMetadata/
+BuildLogs/
 BPCheck.xml
 BuildModelResult.xml
 BuildModelResult.err.xml

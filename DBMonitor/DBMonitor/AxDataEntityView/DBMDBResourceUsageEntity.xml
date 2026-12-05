@@ -10,7 +10,7 @@ public class DBMDBResourceUsageEntity extends common
 ]]></Declaration>
 		<Methods />
 	</SourceCode>
-	<Label>@DBMLockMonitor:DBResourceUsage</Label>
+	<Label>@DBMonitor:DBResourceUsage</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>

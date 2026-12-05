@@ -65,6 +65,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
     private void enablePlanButtons()
     {
         unforcePlan.enabled(DBMSQLQueryStorePlanExt.IsForcedPlan);
+        forcePlan.enabled(!DBMSQLQueryStorePlanExt.IsForcedPlan);
     }
 
 ]]></Source>
@@ -75,6 +76,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
     private void enableQueryButtons()
     {
         disableAPRC.enabled(DBMSQLQueryStoreExt.isEnabledForAPRC);
+        enableAPRC.enabled(!DBMSQLQueryStoreExt.isEnabledForAPRC);
     }
 
 ]]></Source>
@@ -82,41 +84,42 @@ public class DBMSQLQueryStoreQuery extends FormRun
 			<Method>
 				<Name>setSummaryFieldsVisible</Name>
 				<Source><![CDATA[
-	private void setSummaryFieldsVisible(boolean _visible)
-	{
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindDuration)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileDuration)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileMemoryKb)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeDuration)).visible(_visible);
+    private void setSummaryFieldsVisible(boolean _visible)
+    {
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindCpuTime)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgBindDuration)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileDuration)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgCompileMemoryKb)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeCpuTime)).visible(_visible);
+        DBMSQLQueryStoreExt_ds.object(fieldNum(DBMSQLQueryStoreQueryExt, AvgOptimizeDuration)).visible(_visible);
 
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, CountExecutions)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalDuration)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogicalIoWrites)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalRowcount)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalNumPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalClrTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalDop)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalLogBytesUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalQueryMaxUsedMemory)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, TotalTempdbSpaceUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgClrTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgCpuTime)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgDop)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgDuration)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogBytesUsed)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgLogicalIoWrites)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgNumPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgPhysicalIoReads)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgQueryMaxUsedMemory)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgRowcount)).visible(_visible);
-		DBMSQLQueryStoreExtSummary_ds.object(fieldNum(DBMSQLQueryStoreExt, AvgTempdbSpaceUsed)).visible(_visible);
-	}
+        TableId summaryTableId = DBMSQLQueryStoreExtSummary_ds.table();
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(CountExecutions))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalDuration))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalCpuTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogicalIoWrites))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalRowcount))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalNumPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalClrTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalDop))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalLogBytesUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalQueryMaxUsedMemory))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(TotalTempdbSpaceUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgClrTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgCpuTime))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgDop))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgDuration))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogBytesUsed))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgLogicalIoWrites))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgNumPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgPhysicalIoReads))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgQueryMaxUsedMemory))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgRowcount))).visible(_visible);
+        DBMSQLQueryStoreExtSummary_ds.object(fieldName2Id(summaryTableId, identifierStr(AvgTempdbSpaceUsed))).visible(_visible);
+    }
 
 ]]></Source>
 			</Method>
@@ -168,7 +171,63 @@ public class DBMSQLQueryStoreQuery extends FormRun
 		element.setSummaryFieldsVisible(false);
         if (isPlanCacheBased)
         {
-            filterGroup.enabled(true);
+            filterGroup.enabled(false);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>refreshPlanRanges</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Re-initializes cached query ranges on <c>DBMSQLQueryStorePlanExt</c>.
+    /// </summary>
+    /// <param name="_query">
+    /// The form data source query.
+    /// </param>
+    public void refreshPlanRanges(Query _query)
+    {
+        if (!_query)
+        {
+            return;
+        }
+
+        QueryBuildDataSource qbdsPlan = _query.dataSourceTable(tableNum(DBMSQLQueryStorePlanExt));
+        if (qbdsPlan)
+        {
+            qbrQueryPlanId = SysQuery::findOrCreateRange(qbdsPlan, fieldNum(DBMSQLQueryStorePlanExt, PlanId));
+        }
+
+        QueryBuildDataSource qbdsInterval = _query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+        if (qbdsInterval)
+        {
+            qbrPlanStart = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, StartTime));
+            qbrPlanEnd = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, EndTime));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>refreshPeriodSummary</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Populates the period-scoped summary TempDB table when Show summaries is enabled and bound to <c>DBMSQLQueryStorePeriodSummaryTmp</c>.
+    /// </summary>
+    public void refreshPeriodSummary()
+    {
+        if (ShowSummaries.value()
+            && DBMSQLQueryStoreExtSummary_ds.table() == tableNum(DBMSQLQueryStorePeriodSummaryTmp))
+        {
+            DBMSQLQueryStorePeriodSummaryTmp summaryTmp;
+            DBMSQLQueryStorePeriodSummaryTmp::populateForPeriod(
+                summaryTmp,
+                filterFrom.dateTimeValue(),
+                filterTo.dateTimeValue());
+
+            Common summaryCursor = DBMSQLQueryStoreExtSummary_ds.cursor();
+            summaryCursor.linkPhysicalTableInstance(summaryTmp);
         }
     }
 
@@ -184,60 +243,65 @@ public class DBMSQLQueryStoreQuery extends FormRun
 						<Source><![CDATA[
         public void executeQuery()
         {
-            boolean unpackRanges = false;
             container packedRanges;
             if (this.queryRun())
             {
-                unpackRanges = true;
                 packedRanges = SysQuery::packRangeAndSortorder(this.queryRun().query());
             }
 
-            Query query  = this.query();
-			DBMSQLQueryStoreExtSummary_ds.queryBuildDataSource().enabled(ShowSummaries.value());
-			element.setSummaryFieldsVisible(ShowSummaries.value());
+            element.refreshPeriodSummary();
+            DBMSQLQueryStoreExtSummary_ds.queryBuildDataSource().enabled(ShowSummaries.value());
+            element.setSummaryFieldsVisible(ShowSummaries.value());
 
-            if (!queryIdRange)
+            Query query = this.query();
+            if (packedRanges != conNull())
             {
-                if (filterFrom.dateTimeValue() || filterTo.dateTimeValue())
+                SysQuery::unpackRangeAndSortorder(query, packedRanges);
+            }
+
+            QueryBuildDataSource qbdsQuery = query.dataSourceTable(tableNum(DBMSQLQueryStoreQueryExt));
+            if (qbdsQuery)
+            {
+                qbrQueryId = SysQuery::findOrCreateRange(qbdsQuery, fieldNum(DBMSQLQueryStoreQueryExt, QueryId));
+            }
+
+            QueryBuildDataSource qbdsInterval = query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+            if (qbdsInterval)
+            {
+                qbrQueryStart = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, StartTime));
+                qbrQueryEnd = SysQuery::findOrCreateRange(qbdsInterval, fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, EndTime));
+            }
+
+            if (!isPlanCacheBased)
+            {
+                utcdatetime fromDateTime = filterFrom.dateTimeValue();
+                utcdatetime toDateTime = filterTo.dateTimeValue();
+                if (qbrQueryStart && qbrQueryEnd)
                 {
-                    utcdatetime fromDateTime = filterFrom.dateTimeValue();
-                    utcdatetime toDateTime = filterTo.dateTimeValue();
-                    query.dataSourceTable(tableNum(DBMSQLQueryStorePlan)).enabled(true);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(true);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(true);
-                    switch(true)
+                    switch (true)
                     {
-                        case FromDateTime && toDateTime:
-                            qbrQueryStart.value(SysQuery::range(FromDateTime, ToDateTime));
-                            qbrQueryEnd.value(SysQuery::range(FromDateTime, ToDateTime));
+                        case fromDateTime && toDateTime:
+                            qbrQueryStart.value(SysQuery::range(fromDateTime, toDateTime));
+                            qbrQueryEnd.value(SysQuery::range(fromDateTime, toDateTime));
                             break;
-                        case FromDateTime && !ToDateTime:
-                            qbrQueryStart.value(SysQuery::range(FromDateTime, DateTimeUtil::maxValue()));
-                            qbrQueryEnd.value(SysQuery::range(FromDateTime, DateTimeUtil::maxValue()));
+                        case fromDateTime && !toDateTime:
+                            qbrQueryStart.value(SysQuery::range(fromDateTime, DateTimeUtil::maxValue()));
+                            qbrQueryEnd.value(SysQuery::range(fromDateTime, DateTimeUtil::maxValue()));
                             break;
-                        case !FromDateTime && ToDateTime:
-                            qbrQueryStart.value(SysQuery::range(DateTimeUtil::minValue(), ToDateTime));
-                            qbrQueryEnd.value(SysQuery::range(DateTimeUtil::minValue(), ToDateTime));
+                        case !fromDateTime && toDateTime:
+                            qbrQueryStart.value(SysQuery::range(DateTimeUtil::minValue(), toDateTime));
+                            qbrQueryEnd.value(SysQuery::range(DateTimeUtil::minValue(), toDateTime));
+                            break;
+                        default:
+                            qbrQueryStart.value(SysQuery::valueUnlimited());
+                            qbrQueryEnd.value(SysQuery::valueUnlimited());
                             break;
                     }
                 }
-                else
-                {
-                    query.dataSourceTable(tableNum(DBMSQLQueryStorePlan)).enabled(false);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
-                }
             }
-            else
+            else if (qbrQueryId)
             {
                 qbrQueryId.value(queryIdRange);
-                query.dataSourceTable(tableNum(DBMSQLQueryStorePlan)).enabled(false);
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
-            }
-            if (unpackRanges)
-            {
-                SysQuery::unpackRangeAndSortorder(this.query(), packedRanges);
             }
 
             super();
@@ -272,7 +336,14 @@ public class DBMSQLQueryStoreQuery extends FormRun
             qbrQueryEnd =  qbdsRuntimeStatsInterval.addRange(fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, endTime));
             if (isPlanCacheBased)
             {
-                this.autoSearch(true);
+                Query query = this.query();
+                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
+                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
+                qbrQueryId.value(queryIdRange);
+            }
+            else
+            {
+                qbrQueryId.value(SysQuery::valueUnlimited());
             }
         }
 
@@ -333,7 +404,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
         {
             super();
             QueryBuildDataSource qbdsThis = this.queryBuildDataSource();
-            qbdsThis.addLink(fieldNum(DBMSQLQueryStoreQueryExt, queryId), fieldNum(DBMSQLQueryStoreExt, queryId));
+            qbdsThis.addLink(fieldNum(DBMSQLQueryStoreQueryExt, queryId), fieldNum(DBMSQLQueryStorePeriodSummaryTmp, queryId));
             qbdsThis.fetchMode(QueryFetchMode::One2One);
             qbdsThis.joinMode(JoinMode::InnerJoin);
             qbdsThis.enabled(false);
@@ -369,6 +440,16 @@ public class DBMSQLQueryStoreQuery extends FormRun
             qbdsRuntimeStatsInterval.addLink(fieldNum(DBMSQLQueryStoreRuntimeStats, RuntimeStatsIntervalId), fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, RuntimeStatsIntervalId));
             qbrPlanStart =  qbdsRuntimeStatsInterval.addRange(fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, startTime));
             qbrPlanEnd =  qbdsRuntimeStatsInterval.addRange(fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, endTime));
+            if (isPlanCacheBased)
+            {
+                Query query  = this.query();
+                Range queryPlanIdRange;
+                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
+                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
+                queryPlanIdRange = DBMSQLUtils::setToRange(DBMSQLUtils::QueryPlanHashToQueryPlanIds(DBMSQLQueryStoreExt.queryId, queryPlanHash));
+                qbrQueryPlanId.value(queryPlanIdRange);
+            }
+
         }
 
 ]]></Source>
@@ -390,8 +471,6 @@ public class DBMSQLQueryStoreQuery extends FormRun
                 {
                     utcdatetime fromDateTime = filterFrom.dateTimeValue();
                     utcdatetime toDateTime = filterTo.dateTimeValue();
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(true);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(true);
                     switch(true)
                     {
                         case FromDateTime && toDateTime:
@@ -408,16 +487,6 @@ public class DBMSQLQueryStoreQuery extends FormRun
                             break;
                     }
                 }
-                else
-                {
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
-                    query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
-                }
-            }
-            else
-            {
-                queryPlanIdRange = DBMSQLUtils::setToRange(DBMSQLUtils::QueryPlanHashToQueryPlanIds(DBMSQLQueryStoreExt.queryId, queryPlanHash));
-                qbrQueryPlanId.value(queryPlanIdRange);
             }
             super();
 
@@ -675,8 +744,96 @@ public class DBMSQLQueryStoreQuery extends FormRun
 		</AxFormDataSource>
 		<AxFormDataSource xmlns="">
 			<Name>DBMSQLQueryStoreExtSummary</Name>
-			<Table>DBMSQLQueryStoreExt</Table>
-			<Fields />
+			<Table>DBMSQLQueryStorePeriodSummaryTmp</Table>
+			<Fields>
+				<AxFormDataSourceField>
+					<DataField>AvgClrTime</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgCpuTime</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgDop</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgDuration</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgLogBytesUsed</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgLogicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgLogicalIoWrites</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgNumPhysicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgPhysicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgQueryMaxUsedMemory</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgRowcount</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>AvgTempdbSpaceUsed</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>CountExecutions</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>Partition</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>QueryId</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>RecId</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TableId</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalClrTime</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalCpuTime</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalDop</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalDuration</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalLogBytesUsed</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalLogicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalLogicalIoWrites</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalNumPhysicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalPhysicalIoReads</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalQueryMaxUsedMemory</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalRowcount</DataField>
+				</AxFormDataSourceField>
+				<AxFormDataSourceField>
+					<DataField>TotalTempdbSpaceUsed</DataField>
+				</AxFormDataSourceField>
+			</Fields>
 			<ReferencedDataSources />
 			<JoinSource>DBMSQLQueryStoreExt</JoinSource>
 			<LinkType>InnerJoin</LinkType>

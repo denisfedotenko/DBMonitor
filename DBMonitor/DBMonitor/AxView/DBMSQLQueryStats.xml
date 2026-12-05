@@ -58,7 +58,7 @@ public class DBMSQLQueryStats extends common
 			</Method>
 		</Methods>
 	</SourceCode>
-	<Label>@DBMSQLMon:QueryStats</Label>
+	<Label>@DBMonitor:QueryStats</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>

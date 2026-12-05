@@ -3,8 +3,8 @@
 	i:type="AxEdtReal">
 	<Name>DBMSQLMaxWorkerPercent</Name>
 	<Extends>Percent</Extends>
-	<HelpText>@DBMLockMonitor:MaxWorkerPercentHelp</HelpText>
-	<Label>@DBMLockMonitor:MaxWorkerPercentLabel</Label>
+	<HelpText>@DBMonitor:MaxWorkerPercentHelp</HelpText>
+	<Label>@DBMonitor:MaxWorkerPercentLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

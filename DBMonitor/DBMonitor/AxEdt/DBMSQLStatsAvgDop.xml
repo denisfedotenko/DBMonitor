@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgDop</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgDop</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgDopHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgDop</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgDopHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

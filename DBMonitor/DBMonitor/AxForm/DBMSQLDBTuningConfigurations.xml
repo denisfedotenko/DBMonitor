@@ -55,7 +55,7 @@ public class DBMSQLDBTuningConfigurations extends FormRun
 		</AxFormDataSource>
 	</DataSources>
 	<Design>
-		<Caption xmlns="">@DBMLockMonitor:AutoTuningConfig</Caption>
+		<Caption xmlns="">@DBMonitor:AutoTuningConfig</Caption>
 		<Pattern xmlns="">SimpleList</Pattern>
 		<PatternVersion xmlns="">1.1</PatternVersion>
 		<Style xmlns="">SimpleList</Style>

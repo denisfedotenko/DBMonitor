@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+	<Name>DBMLongQueries</Name>
+	<SourceCode>
+		<Methods xmlns="">
+			<Method>
+				<Name>classDeclaration</Name>
+				<Source><![CDATA[
+[Form]
+public class DBMLongQueries extends FormRun
+{
+}
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Initializes sorting, hidden processed-only filter, control event handlers, recovery check, and button states.
+    /// </summary>
+    public void init()
+    {
+        super();
+
+        QueryBuildDataSource qbds = DBMLongQueries_ds.queryBuildDataSource();
+        qbds.addSortField(fieldNum(DBMLongQueries, EventTimestamp), SortOrder::Descending);
+        qbds.addSortField(fieldNum(DBMLongQueries, RecId), SortOrder::Descending);
+
+        QueryBuildRange processedRange = qbds.addRange(fieldNum(DBMLongQueries, Processed));
+        processedRange.value(queryValue(NoYes::Yes));
+        processedRange.status(RangeStatus::Hidden);
+
+        StopTrace.OnClicked += eventhandler(this.onStopTraceClicked);
+        ProcessEvents.OnClicked += eventhandler(this.onProcessEventsClicked);
+        QueryPlan.OnClicked += eventhandler(this.onQueryPlanClicked);
+        DBMLongQueries_ds.OnSelectionChanged += eventhandler(this.onDataSourceSelectionChanged);
+        DBMLongQueries_ds.OnQueryExecuted += eventhandler(this.onDataSourceQueryExecuted);
+
+        DBMLongQueriesProfiler::recover();
+        element.updateButtonStates();
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>updateButtonStates</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Updates enabled states of ActionPane buttons based on <c>DBMSQLProfiler</c> and multi-selection state.
+    /// </summary>
+    public void updateButtonStates()
+    {
+        boolean multipleSelected = DBMLongQueries_ds.recordsMarked().lastIndex() > 1;
+        boolean isRunning = DBMSQLProfiler::isTraceRunning();
+
+        FormControl sqlTextControl = element.design().controlName(formControlStr(DBMLongQueries, DBMSQLText));
+        FormControl planCacheControl = element.design().controlName(formControlStr(DBMLongQueries, DBMSQLQueryStatsForm));
+        FormControl queryStoreControl = element.design().controlName(formControlStr(DBMLongQueries, DBMSQLQueryStoreQuery));
+
+        if (multipleSelected)
+        {
+            StartTrace.enabled(false);
+            StopTrace.enabled(false);
+            ProcessEvents.enabled(false);
+            sqlTextControl.enabled(false);
+            planCacheControl.enabled(false);
+            queryStoreControl.enabled(false);
+            QueryPlan.enabled(true);
+        }
+        else
+        {
+            StartTrace.enabled(!isRunning);
+            StopTrace.enabled(isRunning);
+            ProcessEvents.enabled(true);
+            sqlTextControl.enabled(true);
+            planCacheControl.enabled(true);
+            queryStoreControl.enabled(true);
+            QueryPlan.enabled(DBMLongQueries.RecId != 0);
+        }
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>getSQLText</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Returns the captured SQL text for the <c>DBMSQLText</c> dialog.
+    /// </summary>
+    /// <returns>
+    /// The SQL text of the selected long query record.
+    /// </returns>
+    public DBMSQLText getSQLText()
+    {
+        return DBMLongQueries.SqlText;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>getQueryHash</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Returns the query hash for Plan Cache and Query Store drilldowns.
+    /// </summary>
+    /// <returns>
+    /// The query hash of the selected long query record.
+    /// </returns>
+    public DBMSQLStatsQueryHash getQueryHash()
+    {
+        return DBMLongQueries.QueryHash;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>getQueryPlanHash</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Returns the query plan hash for Query Store drilldown.
+    /// </summary>
+    /// <returns>
+    /// The query plan hash of the selected long query record.
+    /// </returns>
+    public DBMSQLStatsQueryPlanHash getQueryPlanHash()
+    {
+        return DBMLongQueries.QueryPlanHash;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onStopTraceClicked</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Handles Stop trace button clicks.
+    /// </summary>
+    /// <param name="_sender">The clicked button control.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onStopTraceClicked(FormControl _sender, FormControlEventArgs _e)
+    {
+        DBMLongQueriesProfiler::stop();
+        element.updateButtonStates();
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onQueryPlanClicked</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Downloads the captured execution plan XML as a .sqlplan file (single selection) or a .zip archive (multiple selection).
+    /// </summary>
+    /// <param name="_sender">The clicked button control.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onQueryPlanClicked(FormControl _sender, FormControlEventArgs _e)
+    {
+        if (DBMLongQueries_ds.recordsMarked().lastIndex() > 1)
+        {
+            this.downloadMarkedQueryPlansZip();
+            return;
+        }
+
+        if (!DBMLongQueries.ShowplanXml)
+        {
+            warning("@DBMonitor:NoQueryPlanAvailable");
+            return;
+        }
+
+        str hashPart = DBMLongQueries.QueryPlanHash ? DBMLongQueries.QueryPlanHash : int642Str(DBMLongQueries.RecId);
+        Filename fileName = strFmt('QP%1.sqlplan', hashPart);
+        File::SendStringAsFileToUser(DBMLongQueries.ShowplanXml, fileName);
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onProcessEventsClicked</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Parses collected unprocessed extended events on AOS and refreshes the form grid.
+    /// </summary>
+    /// <param name="_sender">The clicked button control.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onProcessEventsClicked(FormControl _sender, FormControlEventArgs _e)
+    {
+        int processedCount = DBMLongQueriesProfiler::processUnprocessedEvents();
+        info(strFmt("@DBMonitor:ProcessedEventsInfo", processedCount));
+        DBMLongQueries_ds.research(true);
+        element.updateButtonStates();
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onDataSourceQueryExecuted</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Refreshes the unprocessed events counter whenever the grid query is executed.
+    /// </summary>
+    /// <param name="_sender">The form data source.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onDataSourceQueryExecuted(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        element.updateUnprocessedCount();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>updateUnprocessedCount</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Updates the static text displaying the number of unprocessed events currently in <c>DBMLongQueries</c>.
+    /// </summary>
+    private void updateUnprocessedCount()
+    {
+        DBMLongQueries unprocessedQueries;
+        select count(RecId) from unprocessedQueries
+            where unprocessedQueries.Processed == NoYes::No;
+
+        UnprocessedCountText.text(strFmt("@DBMonitor:UnprocessedEventsCount", unprocessedQueries.RecId));
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onDataSourceSelectionChanged</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Updates button states when the grid selection changes.
+    /// </summary>
+    /// <param name="_sender">The form data source.</param>
+    /// <param name="_e">Event arguments.</param>
+    private void onDataSourceSelectionChanged(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        element.updateButtonStates();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>downloadMarkedQueryPlansZip</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Packages execution plans of all marked records into a ZIP archive and sends it to the user.
+    /// </summary>
+    private void downloadMarkedQueryPlansZip()
+    {
+        int planCount = 0;
+
+        using (System.IO.MemoryStream memoryStream = new System.IO.MemoryStream())
+        {
+            using (System.IO.Compression.ZipArchive zipArchive = new System.IO.Compression.ZipArchive(memoryStream, System.IO.Compression.ZipArchiveMode::Create, true))
+            {
+                DBMLongQueries selectedQuery = DBMLongQueries_ds.getFirst(1);
+                while (selectedQuery)
+                {
+                    if (selectedQuery.ShowplanXml)
+                    {
+                        str entryName = selectedQuery.QueryPlanHash
+                            ? strFmt('QP%1_%2.sqlplan', selectedQuery.QueryPlanHash, selectedQuery.RecId)
+                            : strFmt('QP%1.sqlplan', selectedQuery.RecId);
+
+                        System.IO.Compression.ZipArchiveEntry entry = zipArchive.CreateEntry(entryName);
+                        using (System.IO.Stream entryStream = entry.Open())
+                        {
+                            using (System.IO.StreamWriter writer = new System.IO.StreamWriter(entryStream, System.Text.Encoding::UTF8))
+                            {
+                                writer.Write(selectedQuery.ShowplanXml);
+                            }
+                        }
+                        planCount++;
+                    }
+
+                    selectedQuery = DBMLongQueries_ds.getNext();
+                }
+            }
+
+            if (planCount == 0)
+            {
+                warning("@DBMonitor:NoQueryPlansInSelection");
+                return;
+            }
+
+            memoryStream.Position = 0;
+            Filename zipFileName = strFmt('QueryPlans_%1.zip', System.DateTime::UtcNow.ToString('yyyyMMdd_HHmmss'));
+            File::SendFileToUser(memoryStream, zipFileName);
+        }
+    }
+]]></Source>
+			</Method>
+		</Methods>
+		<DataSources xmlns="" />
+		<DataControls xmlns="" />
+		<Members xmlns="" />
+	</SourceCode>
+	<DataSources>
+		<AxFormDataSource xmlns="">
+			<Name>DBMLongQueries</Name>
+			<Table>DBMLongQueries</Table>
+			<Fields />
+			<ReferencedDataSources />
+			<AllowCreate>No</AllowCreate>
+			<AllowDelete>No</AllowDelete>
+			<AllowEdit>No</AllowEdit>
+			<InsertIfEmpty>No</InsertIfEmpty>
+			<DataSourceLinks />
+			<DerivedDataSources />
+		</AxFormDataSource>
+	</DataSources>
+	<Design>
+		<Caption xmlns="">@DBMonitor:DBMLongQueries</Caption>
+		<DataSource xmlns="">DBMLongQueries</DataSource>
+		<Pattern xmlns="">SimpleList</Pattern>
+		<PatternVersion xmlns="">1.1</PatternVersion>
+		<ShowDeleteButton xmlns="">No</ShowDeleteButton>
+		<ShowNewButton xmlns="">No</ShowNewButton>
+		<Style xmlns="">SimpleList</Style>
+		<ViewEditMode xmlns="">View</ViewEditMode>
+		<Controls xmlns="">
+			<AxFormControl xmlns=""
+				i:type="AxFormActionPaneControl">
+				<Name>ActionPane</Name>
+				<Type>ActionPane</Type>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormButtonGroupControl">
+						<Name>ProfilerOps</Name>
+						<Type>ButtonGroup</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<Controls>
+							<AxFormControl xmlns=""
+								i:type="AxFormDropDialogButtonControl">
+								<Name>StartTrace</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
+								<HelpText>@DBMonitor:StartTraceHelp</HelpText>
+								<Type>DropDialogButton</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<MenuItemName>DBMLongQueriesStartDialog</MenuItemName>
+								<Text>@DBMonitor:StartTrace</Text>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormButtonControl">
+								<Name>StopTrace</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
+								<HelpText>@DBMonitor:StopTraceHelp</HelpText>
+								<Type>Button</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<Text>@DBMonitor:StopTrace</Text>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormButtonControl">
+								<Name>ProcessEvents</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
+								<HelpText>@DBMonitor:ProcessCollectedDataHelp</HelpText>
+								<Type>Button</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<Text>@DBMonitor:ProcessCollectedData</Text>
+							</AxFormControl>
+						</Controls>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormButtonGroupControl">
+						<Name>QueryOps</Name>
+						<Type>ButtonGroup</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<Controls>
+							<AxFormControl xmlns=""
+								i:type="AxFormMenuFunctionButtonControl">
+								<Name>DBMSQLText</Name>
+								<Type>MenuFunctionButton</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<DataSource>DBMLongQueries</DataSource>
+								<MenuItemName>DBMSQLText</MenuItemName>
+								<MultiSelect>No</MultiSelect>
+								<NeedsRecord>Yes</NeedsRecord>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormButtonControl">
+								<Name>QueryPlan</Name>
+								<AutoDeclaration>Yes</AutoDeclaration>
+								<Type>Button</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<MultiSelect>Yes</MultiSelect>
+								<NeedsRecord>Yes</NeedsRecord>
+								<Text>@DBMonitor:QueryPlan</Text>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormMenuFunctionButtonControl">
+								<Name>DBMSQLQueryStatsForm</Name>
+								<Type>MenuFunctionButton</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<DataSource>DBMLongQueries</DataSource>
+								<MenuItemName>DBMSQLQueryStatsForm</MenuItemName>
+								<MultiSelect>No</MultiSelect>
+								<NeedsRecord>Yes</NeedsRecord>
+								<Text>@DBMonitor:PlanCache</Text>
+							</AxFormControl>
+							<AxFormControl xmlns=""
+								i:type="AxFormMenuFunctionButtonControl">
+								<Name>DBMSQLQueryStoreQuery</Name>
+								<Type>MenuFunctionButton</Type>
+								<FormControlExtension
+									i:nil="true" />
+								<DataSource>DBMLongQueries</DataSource>
+								<MenuItemName>DBMSQLQueryStoreQuery</MenuItemName>
+								<MultiSelect>No</MultiSelect>
+								<NeedsRecord>Yes</NeedsRecord>
+							</AxFormControl>
+						</Controls>
+					</AxFormControl>
+				</Controls>
+			</AxFormControl>
+			<AxFormControl xmlns=""
+				i:type="AxFormGroupControl">
+				<Name>FilterGroup</Name>
+				<Pattern>CustomAndQuickFilters</Pattern>
+				<PatternVersion>1.1</PatternVersion>
+				<Type>Group</Type>
+				<WidthMode>SizeToAvailable</WidthMode>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl>
+						<Name>QuickFilterControl</Name>
+						<FormControlExtension>
+							<Name>QuickFilterControl</Name>
+							<ExtensionComponents />
+							<ExtensionProperties>
+								<AxFormControlExtensionProperty>
+									<Name>targetControlName</Name>
+									<Type>String</Type>
+									<Value>LongQueriesGrid</Value>
+								</AxFormControlExtensionProperty>
+								<AxFormControlExtensionProperty>
+									<Name>placeholderText</Name>
+									<Type>String</Type>
+								</AxFormControlExtensionProperty>
+								<AxFormControlExtensionProperty>
+									<Name>defaultColumnName</Name>
+									<Type>String</Type>
+									<Value>DBMLongQueries_SqlText</Value>
+								</AxFormControlExtensionProperty>
+							</ExtensionProperties>
+						</FormControlExtension>
+					</AxFormControl>
+				</Controls>
+				<ArrangeMethod>HorizontalLeft</ArrangeMethod>
+				<FrameType>None</FrameType>
+				<Style>CustomFilter</Style>
+				<ViewEditMode>Edit</ViewEditMode>
+			</AxFormControl>
+			<AxFormControl xmlns=""
+				i:type="AxFormGridControl">
+				<Name>LongQueriesGrid</Name>
+				<Type>Grid</Type>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormDateTimeControl">
+						<Name>DBMLongQueries_EventTimestamp</Name>
+						<Type>DateTime</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>EventTimestamp</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormIntegerControl">
+						<Name>DBMLongQueries_SessionId</Name>
+						<Type>Integer</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>SessionId</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_Duration</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>Duration</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_CpuTime</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>CpuTime</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_SqlText</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>SqlText</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_DatabaseName</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>DatabaseName</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_ObjectName</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>ObjectName</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_ObjectType</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>ObjectType</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_Username</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>Username</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_ClientAppName</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>ClientAppName</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_ClientHostname</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>ClientHostname</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_EstimatedRows</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>EstimatedRows</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_EstimatedCost</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>EstimatedCost</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_GrantedMemoryKb</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>GrantedMemoryKb</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_UsedMemoryKb</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>UsedMemoryKb</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_RequestedMemoryKb</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>RequestedMemoryKb</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_IdealMemoryKb</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>IdealMemoryKb</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormInt64Control">
+						<Name>DBMLongQueries_SerialIdealMemoryKb</Name>
+						<Type>Int64</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>SerialIdealMemoryKb</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormIntegerControl">
+						<Name>DBMLongQueries_Dop</Name>
+						<Type>Integer</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>Dop</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormIntegerControl">
+						<Name>DBMLongQueries_NestLevel</Name>
+						<Type>Integer</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>NestLevel</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_QueryHash</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>QueryHash</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_QueryPlanHash</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>QueryPlanHash</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormStringControl">
+						<Name>DBMLongQueries_EventSessionName</Name>
+						<Type>String</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<DataField>EventSessionName</DataField>
+						<DataSource>DBMLongQueries</DataSource>
+					</AxFormControl>
+				</Controls>
+				<DataSource>DBMLongQueries</DataSource>
+				<Style>Tabular</Style>
+			</AxFormControl>
+			<AxFormControl xmlns=""
+				i:type="AxFormGroupControl">
+				<Name>UnprocessedStatusGroup</Name>
+				<Pattern>Custom</Pattern>
+				<Type>Group</Type>
+				<WidthMode>SizeToAvailable</WidthMode>
+				<FormControlExtension
+					i:nil="true" />
+				<Controls>
+					<AxFormControl xmlns=""
+						i:type="AxFormStaticTextControl">
+						<Name>UnprocessedCountText</Name>
+						<AutoDeclaration>Yes</AutoDeclaration>
+						<Type>StaticText</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<Text></Text>
+					</AxFormControl>
+				</Controls>
+				<FrameType>None</FrameType>
+			</AxFormControl>
+		</Controls>
+	</Design>
+	<Parts />
+</AxForm>

@@ -3,7 +3,7 @@
 	i:type="AxEdtInt">
 	<Name>DBMScanFrequency</Name>
 	<Extends>Freq</Extends>
-	<Label>@DBMLockMonitor:ScanFrequency</Label>
+	<Label>@DBMonitor:ScanFrequency</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

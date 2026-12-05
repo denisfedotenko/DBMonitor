@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsLastElapsedTime</Name>
-	<Label>@DBMSQLStats:LastElapsedTime</Label>
-	<HelpText>@DBMSQLStats:LastElapsedTimeHelp</HelpText>
+	<Label>@DBMonitor:LastElapsedTime</Label>
+	<HelpText>@DBMonitor:LastElapsedTimeHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMResourceType</Name>
-	<HelpText>@DBMLockMonitor:ResourceTypeHelp</HelpText>
-	<Label>@DBMLockMonitor:ResourceTypeLabel</Label>
+	<HelpText>@DBMonitor:ResourceTypeHelp</HelpText>
+	<Label>@DBMonitor:ResourceTypeLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

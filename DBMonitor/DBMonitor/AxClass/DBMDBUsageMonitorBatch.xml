@@ -18,6 +18,7 @@ public class DBMDBUsageMonitorBatch extends runBaseBatch
 			<Method>
 				<Name>run</Name>
 				<Source><![CDATA[
+
     /// <summary>
     /// the main run() method
     /// </summary>
@@ -27,7 +28,7 @@ public class DBMDBUsageMonitorBatch extends runBaseBatch
         {
             return;
         }
-        if (!SystemJobParameters::find().DBMActivateDBResourceMonitor)
+        if (!DBMParameters::find().ActivateDBResourceMonitor)
         {
             return;
         }
@@ -105,7 +106,6 @@ public class DBMDBUsageMonitorBatch extends runBaseBatch
         }
 
     }
-
 ]]></Source>
 			</Method>
 			<Method>
@@ -224,11 +224,12 @@ from sys.dm_db_resource_stats";
 			<Method>
 				<Name>cleanupOldData</Name>
 				<Source><![CDATA[
+
     private void cleanupOldData()
     {
-        SystemJobParameters systemJobParameters = SystemJobParameters::find();
-        utcDateTime cleanThreshold = DateTimeUtil::addDays(DateTimeUtil::getSystemDateTime(),-systemJobParameters.DBMDBResDaysToKeep);
-        utcDateTime cleanThresholdArchive = DateTimeUtil::addDays(DateTimeUtil::getSystemDateTime(),-systemJobParameters.DBMDBResDaysToKeepInArchive);
+        DBMParameters dbmParameters = DBMParameters::find();
+        utcDateTime cleanThreshold = DateTimeUtil::addDays(DateTimeUtil::getSystemDateTime(), -dbmParameters.DBResDaysToKeep);
+        utcDateTime cleanThresholdArchive = DateTimeUtil::addDays(DateTimeUtil::getSystemDateTime(), -dbmParameters.DBResDaysToKeepInArchive);
         DBMDBResourceUsage dbResourceUsage;
         delete_from dbResourceUsage
             where dbResourceUsage.timeStamp < cleanThreshold;
@@ -236,7 +237,6 @@ from sys.dm_db_resource_stats";
         delete_from dbResourceUsageArchive
             where dbResourceUsageArchive.timeStamp < cleanThresholdArchive;
     }
-
 ]]></Source>
 			</Method>
 			<Method>
@@ -267,7 +267,7 @@ from sys.dm_db_resource_stats";
     /// </returns>
     public static ClassDescription description()
     {
-        return "@DBMLockMonitor:DBResourceUsageMonitorBatch";
+        return "@DBMonitor:DBResourceUsageMonitorBatch";
     }
 
 ]]></Source>
@@ -356,7 +356,7 @@ from sys.dm_db_resource_stats";
         }
         else
         {
-            warning(strFmt("@DBMLockMonitor:BatchAlreadyExists",DBMDBUsageMonitorBatch::description()));
+            warning(strFmt("@DBMonitor:BatchAlreadyExists",DBMDBUsageMonitorBatch::description()));
         }
     }
 

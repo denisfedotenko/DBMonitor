@@ -11,7 +11,7 @@ public class DBMDBLockHistoryStaging extends common
 	</SourceCode>
 	<DeveloperDocumentation>@DMF:StagingDeveloperDocumentation</DeveloperDocumentation>
 	<FormRef>DBMDBLockHistory</FormRef>
-	<Label>@DBMLockMonitor:LockingHistory</Label>
+	<Label>@DBMonitor:LockingHistory</Label>
 	<TableGroup>Staging</TableGroup>
 	<TitleField1>rootSpid</TitleField1>
 	<TitleField2>userContext</TitleField2>
@@ -102,9 +102,9 @@ public class DBMDBLockHistoryStaging extends common
 			i:type="AxTableFieldInt">
 			<Name>rootSpid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:RootSPIDHelp</HelpText>
+			<HelpText>@DBMonitor:RootSPIDHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:RootSPIDLabel</Label>
+			<Label>@DBMonitor:RootSPIDLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">
@@ -117,15 +117,15 @@ public class DBMDBLockHistoryStaging extends common
 			<Name>spid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CurrentSPID</Label>
+			<Label>@DBMonitor:CurrentSPID</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldUtcDateTime">
 			<Name>loginTime</Name>
 			<ExtendedDataType>UTCTimeStamp</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:LoginTimeHelp</HelpText>
+			<HelpText>@DBMonitor:LoginTimeHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:LoginTimeLabel</Label>
+			<Label>@DBMonitor:LoginTimeLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
@@ -143,41 +143,41 @@ public class DBMDBLockHistoryStaging extends common
 			i:type="AxTableFieldString">
 			<Name>currentSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:CurrentSQLHelp</HelpText>
+			<HelpText>@DBMonitor:CurrentSQLHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CurrentSQLLabel</Label>
+			<Label>@DBMonitor:CurrentSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>cursorSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:CursorSQLHelp</HelpText>
+			<HelpText>@DBMonitor:CursorSQLHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:CursorSQLLabel</Label>
+			<Label>@DBMonitor:CursorSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>recentSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:RecentSQLHelp</HelpText>
+			<HelpText>@DBMonitor:RecentSQLHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:RecentSQLLabel</Label>
+			<Label>@DBMonitor:RecentSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">
 			<Name>blockingSpid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:BlockingSPIDHelp</HelpText>
+			<HelpText>@DBMonitor:BlockingSPIDHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:BlockingSPIDLabel</Label>
+			<Label>@DBMonitor:BlockingSPIDLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldUtcDateTime">
 			<Name>startTime</Name>
 			<ExtendedDataType>UTCTimeStamp</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:StartTimeHelp</HelpText>
+			<HelpText>@DBMonitor:StartTimeHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:StartTimeLabel</Label>
+			<Label>@DBMonitor:StartTimeLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldUtcDateTime">
@@ -186,7 +186,7 @@ public class DBMDBLockHistoryStaging extends common
 			<AllowEditOnCreate>No</AllowEditOnCreate>
 			<ExtendedDataType>CreatedDateTime</ExtendedDataType>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:EndTime</Label>
+			<Label>@DBMonitor:EndTime</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
@@ -229,16 +229,16 @@ public class DBMDBLockHistoryStaging extends common
 			i:type="AxTableFieldString">
 			<Name>objectName</Name>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:ObjectNameHelp</HelpText>
+			<HelpText>@DBMonitor:ObjectNameHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>indexName</Name>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:IndexNameHelp</HelpText>
+			<HelpText>@DBMonitor:IndexNameHelp</HelpText>
 			<IsSystemGenerated>Yes</IsSystemGenerated>
-			<Label>@DBMLockMonitor:IndexNameLabel</Label>
+			<Label>@DBMonitor:IndexNameLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">

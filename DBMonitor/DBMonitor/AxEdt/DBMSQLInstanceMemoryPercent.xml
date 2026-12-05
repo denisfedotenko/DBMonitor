@@ -3,8 +3,8 @@
 	i:type="AxEdtReal">
 	<Name>DBMSQLInstanceMemoryPercent</Name>
 	<Extends>Percent</Extends>
-	<HelpText>@DBMLockMonitor:InstanceMemoryPercentHelp</HelpText>
-	<Label>@DBMLockMonitor:InstanceMemoryPercentLabel</Label>
+	<HelpText>@DBMonitor:InstanceMemoryPercentHelp</HelpText>
+	<Label>@DBMonitor:InstanceMemoryPercentLabel</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

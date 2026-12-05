@@ -41,7 +41,7 @@ public class DBMDbLockHistory extends common
 			</Method>
 		</Methods>
 	</SourceCode>
-	<Label>@DBMLockMonitor:LockingHistory</Label>
+	<Label>@DBMonitor:LockingHistory</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -140,9 +140,9 @@ public class DBMDbLockHistory extends common
 			i:type="AxTableFieldInt">
 			<Name>rootSpid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:RootSPIDHelp</HelpText>
+			<HelpText>@DBMonitor:RootSPIDHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:RootSPIDLabel</Label>
+			<Label>@DBMonitor:RootSPIDLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">
@@ -155,15 +155,15 @@ public class DBMDbLockHistory extends common
 			<Name>spid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CurrentSPID</Label>
+			<Label>@DBMonitor:CurrentSPID</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldUtcDateTime">
 			<Name>loginTime</Name>
 			<ExtendedDataType>UTCTimeStamp</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:LoginTimeHelp</HelpText>
+			<HelpText>@DBMonitor:LoginTimeHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:LoginTimeLabel</Label>
+			<Label>@DBMonitor:LoginTimeLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
@@ -181,41 +181,41 @@ public class DBMDbLockHistory extends common
 			i:type="AxTableFieldString">
 			<Name>currentSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:CurrentSQLHelp</HelpText>
+			<HelpText>@DBMonitor:CurrentSQLHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CurrentSQLLabel</Label>
+			<Label>@DBMonitor:CurrentSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>cursorSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:CursorSQLHelp</HelpText>
+			<HelpText>@DBMonitor:CursorSQLHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:CursorSQLLabel</Label>
+			<Label>@DBMonitor:CursorSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>recentSQL</Name>
 			<ExtendedDataType>DBMSQLText</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:RecentSQLHelp</HelpText>
+			<HelpText>@DBMonitor:RecentSQLHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:RecentSQLLabel</Label>
+			<Label>@DBMonitor:RecentSQLLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldInt">
 			<Name>blockingSpid</Name>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:BlockingSPIDHelp</HelpText>
+			<HelpText>@DBMonitor:BlockingSPIDHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:BlockingSPIDLabel</Label>
+			<Label>@DBMonitor:BlockingSPIDLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldUtcDateTime">
 			<Name>startTime</Name>
 			<ExtendedDataType>UTCTimeStamp</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:StartTimeHelp</HelpText>
+			<HelpText>@DBMonitor:StartTimeHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:StartTimeLabel</Label>
+			<Label>@DBMonitor:StartTimeLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
@@ -245,16 +245,16 @@ public class DBMDbLockHistory extends common
 			i:type="AxTableFieldString">
 			<Name>objectName</Name>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:ObjectNameHelp</HelpText>
+			<HelpText>@DBMonitor:ObjectNameHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">
 			<Name>indexName</Name>
 			<ExtendedDataType>DBMSQLSysName</ExtendedDataType>
-			<HelpText>@DBMLockMonitor:IndexNameHelp</HelpText>
+			<HelpText>@DBMonitor:IndexNameHelp</HelpText>
 			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
-			<Label>@DBMLockMonitor:IndexNameLabel</Label>
+			<Label>@DBMonitor:IndexNameLabel</Label>
 		</AxTableField>
 		<AxTableField xmlns=""
 			i:type="AxTableFieldString">

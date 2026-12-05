@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsLastColumnstoreSegmentSkips</Name>
-	<Label>@DBMSQLStats:LastColumnstoreSegmentSkips</Label>
-	<HelpText>@DBMSQLStats:LastColumnstoreSegmentSkipsHelp</HelpText>
+	<Label>@DBMonitor:LastColumnstoreSegmentSkips</Label>
+	<HelpText>@DBMonitor:LastColumnstoreSegmentSkipsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

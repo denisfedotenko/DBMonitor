@@ -406,7 +406,7 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 	</SourceCode>
 	<DataSources />
 	<Design>
-		<Caption xmlns="">@DBMUpdateTableStats:ChooseTables</Caption>
+		<Caption xmlns="">@DBMonitor:ChooseTables</Caption>
 		<DialogSize xmlns="">Medium</DialogSize>
 		<HideIfEmpty xmlns="">No</HideIfEmpty>
 		<Pattern xmlns="">DialogFastTabs</Pattern>
@@ -496,7 +496,7 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 												<Type>ComboBox</Type>
 												<FormControlExtension
 													i:nil="true" />
-												<Label>@DBMUpdateTableStats:DeterminingObject</Label>
+												<Label>@DBMonitor:DeterminingObject</Label>
 												<Items />
 											</AxFormControl>
 										</Controls>
@@ -515,7 +515,7 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 										<WidthMode>SizeToAvailable</WidthMode>
 										<FormControlExtension
 											i:nil="true" />
-										<Label>@DBMUpdateTableStats:availableTables</Label>
+										<Label>@DBMonitor:availableTables</Label>
 										<Items />
 									</AxFormControl>
 								</Controls>
@@ -602,7 +602,7 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 										<WidthMode>SizeToAvailable</WidthMode>
 										<FormControlExtension
 											i:nil="true" />
-										<Label>@DBMUpdateTableStats:selectedTables</Label>
+										<Label>@DBMonitor:selectedTables</Label>
 										<Items />
 									</AxFormControl>
 								</Controls>
@@ -629,7 +629,7 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 										<Type>RadioButton</Type>
 										<FormControlExtension
 											i:nil="true" />
-										<Caption>@DBMUpdateTableStats:StatSamplingMode</Caption>
+										<Caption>@DBMonitor:StatSamplingMode</Caption>
 										<EnumType>DBMStatSamplingMode</EnumType>
 										<Items />
 									</AxFormControl>
@@ -659,10 +659,10 @@ public class DBMUpdateTableStatisticsDialog extends FormRun
 												<FormControlExtension
 													i:nil="true" />
 												<AllowNegative>No</AllowNegative>
-												<Label>@DBMUpdateTableStats:SampleSize</Label>
+												<Label>@DBMonitor:SampleSize</Label>
 											</AxFormControl>
 										</Controls>
-										<Caption>@DBMUpdateTableStats:StatSamplingMode</Caption>
+										<Caption>@DBMonitor:StatSamplingMode</Caption>
 									</AxFormControl>
 								</Controls>
 								<ArrangeMethod>Auto</ArrangeMethod>

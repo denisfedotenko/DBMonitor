@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>DBMSessionCommand</Name>
-	<Label>@DBMSQLMon:SessionCommand</Label>
+	<Label>@DBMonitor:SessionCommand</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

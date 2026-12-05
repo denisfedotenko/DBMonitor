@@ -11,7 +11,7 @@ public class DBMDBLockHistoryEntity extends common
 		<Methods />
 	</SourceCode>
 	<FormRef>DBMDBLockHistory</FormRef>
-	<Label>@DBMLockMonitor:LockingHistory</Label>
+	<Label>@DBMonitor:LockingHistory</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -117,7 +117,7 @@ public class DBMDBLockHistoryEntity extends common
 		<AxDataEntityViewField xmlns=""
 			i:type="AxDataEntityViewMappedField">
 			<Name>endTime</Name>
-			<Label>@DBMLockMonitor:EndTime</Label>
+			<Label>@DBMonitor:EndTime</Label>
 			<DataField>CreatedDateTime</DataField>
 			<DataSource>DBMDbLockHistory</DataSource>
 		</AxDataEntityViewField>

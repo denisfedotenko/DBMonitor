@@ -4,8 +4,9 @@
 	<SourceCode>
 		<Declaration><![CDATA[
 /// <summary>
-/// Extension class for the standard class SystemJobDefaultParameters
+/// Extension class for the standard table SystemJobParameters (obsolete - use DBMParameter).
 /// </summary>
+[SysObsolete('Use DBMParameter instead.', false, 19\11\2026)]
 [ExtensionOf(tableStr(SystemJobParameters))]
 public final class DBMSystemJobParametersTable_Extension
 {
@@ -43,13 +44,13 @@ public final class DBMSystemJobParametersTable_Extension
 
         if (this.DBMLockMonMonitorFreq < SystemJobDefaultParameters::DBMMinMonitoringFreq)
         {
-            Message::Add(MessageSeverity::Warning, strFmt("@DBMLockMonitor:MinMonitorFreq", SystemJobDefaultParameters::DBMMinMonitoringFreq));
+            Message::Add(MessageSeverity::Warning, strFmt("@DBMonitor:MinMonitorFreq", SystemJobDefaultParameters::DBMMinMonitoringFreq));
             this.DBMLockMonMonitorFreq = SystemJobDefaultParameters::DBMMinMonitoringFreq;
             return false;
         }
         if (this.DBMLockMonRescanFreq < SystemJobDefaultParameters::DBMMinRescanFreq)
         {
-            Message::Add(MessageSeverity::Warning, strFmt("@DBMLockMonitor:MinScanFreq", SystemJobDefaultParameters::DBMMinRescanFreq));
+            Message::Add(MessageSeverity::Warning, strFmt("@DBMonitor:MinScanFreq", SystemJobDefaultParameters::DBMMinRescanFreq));
             this.DBMLockMonRescanFreq = SystemJobDefaultParameters::DBMMinRescanFreq;
             return false;
         }

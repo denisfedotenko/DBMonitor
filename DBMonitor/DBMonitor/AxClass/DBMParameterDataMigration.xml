@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMParameterDataMigration</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Migrates Database Monitor settings from <c>SystemJobParameters</c> to <c>DBMParameters</c>.
+/// </summary>
+[
+    SysSetupTableAttribute(tableStr(DBMParameters)),
+    SysSetupConfigAttribute(true, 300, 1)
+]
+public final class DBMParameterDataMigration extends SysSetupAsync implements SysSetup
+{
+    #OCCRetryCount
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>loadData</Name>
+				<Source><![CDATA[
+
+    /// <summary>
+    /// Copies existing Database Monitor parameters from <c>SystemJobParameters</c> into <c>DBMParameters</c> if not yet migrated.
+    /// </summary>
+    [Hookable(false)]
+    public void loadData()
+    {
+        if (DBMParameters::exist())
+        {
+            return;
+        }
+
+        try
+        {
+            ttsbegin;
+
+            if (!DBMParameters::exist())
+            {
+                SystemJobParameters systemJobParameters;
+                select firstonly systemJobParameters
+                    where systemJobParameters.Key == 0;
+
+                DBMParameters dbmParameters;
+                dbmParameters.initValue();
+                dbmParameters.Key = 0;
+
+                if (systemJobParameters.RecId != 0)
+                {
+                    dbmParameters.ActivateLockMonitor = systemJobParameters.DBMActivateLockMonitor;
+                    if (systemJobParameters.DBMLockMonMonitorFreq > 0)
+                    {
+                        dbmParameters.LockMonMonitorFreq = systemJobParameters.DBMLockMonMonitorFreq;
+                    }
+                    if (systemJobParameters.DBMLockMonReScanFreq > 0)
+                    {
+                        dbmParameters.LockMonReScanFreq = systemJobParameters.DBMLockMonReScanFreq;
+                    }
+                    dbmParameters.ActivateDBResourceMonitor = systemJobParameters.DBMActivateDBResourceMonitor;
+                    if (systemJobParameters.DBMDBResDaysToKeep > 0)
+                    {
+                        dbmParameters.DBResDaysToKeep = systemJobParameters.DBMDBResDaysToKeep;
+                    }
+                    if (systemJobParameters.DBMDBResDaysToKeepInArchive > 0)
+                    {
+                        dbmParameters.DBResDaysToKeepInArchive = systemJobParameters.DBMDBResDaysToKeepInArchive;
+                    }
+                    if (systemJobParameters.DBMDBResArchivalUnit > 0)
+                    {
+                        dbmParameters.DBResArchivalUnit = systemJobParameters.DBMDBResArchivalUnit;
+                    }
+                }
+
+                dbmParameters.insert();
+            }
+
+            ttscommit;
+        }
+        #StandardRetryCatchBlock
+    }
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

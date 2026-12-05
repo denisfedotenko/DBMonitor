@@ -11,7 +11,7 @@ public class DBMDBResourceUsageStaging extends common
 		<Methods />
 	</SourceCode>
 	<DeveloperDocumentation>@DMF:StagingDeveloperDocumentation</DeveloperDocumentation>
-	<Label>@DBMLockMonitor:DBResourceUsage</Label>
+	<Label>@DBMonitor:DBResourceUsage</Label>
 	<TableGroup>Staging</TableGroup>
 	<TitleField1>CPUPercent</TitleField1>
 	<TitleField2>memoryUsagePercent</TitleField2>

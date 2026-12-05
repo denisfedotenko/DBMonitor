@@ -41,6 +41,11 @@
 						<MenuItemName>DBMSQLQueryStatsForm</MenuItemName>
 					</AxMenuElement>
 					<AxMenuElement xmlns=""
+						i:type="AxMenuElementMenuItem">
+						<Name>DBMLongQueries</Name>
+						<MenuItemName>DBMLongQueries</MenuItemName>
+					</AxMenuElement>
+					<AxMenuElement xmlns=""
 						i:type="AxMenuElementSubMenu">
 						<Name>QueryStore</Name>
 						<Label>@DBMonitor:QueryStore</Label>
@@ -136,7 +141,21 @@
 						<MenuItemName>DBMSysFlightingSync</MenuItemName>
 						<MenuItemType>Action</MenuItemType>
 					</AxMenuElement>
+					<AxMenuElement xmlns=""
+						i:type="AxMenuElementMenuItem">
+						<Name>DBMLongQueriesCleanup</Name>
+						<MenuItemName>DBMLongQueriesCleanup</MenuItemName>
+						<MenuItemType>Action</MenuItemType>
+					</AxMenuElement>
 				</Elements>
+			</MenuElement>
+		</AxMenuExtensionElement>
+		<AxMenuExtensionElement xmlns="">
+			<Parent>Setup</Parent>
+			<MenuElement xmlns=""
+				i:type="AxMenuElementMenuItem">
+				<Name>DBMParameters</Name>
+				<MenuItemName>DBMParameters</MenuItemName>
 			</MenuElement>
 		</AxMenuExtensionElement>
 	</Elements>

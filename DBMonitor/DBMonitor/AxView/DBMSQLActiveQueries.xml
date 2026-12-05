@@ -59,7 +59,7 @@ public class DBMSQLActiveQueries extends common
 			</Method>
 		</Methods>
 	</SourceCode>
-	<Label>@DBMSQLMon:ActiveQueries</Label>
+	<Label>@DBMonitor:ActiveQueries</Label>
 	<SubscriberAccessLevel>
 		<Read>Allow</Read>
 	</SubscriberAccessLevel>
@@ -138,7 +138,7 @@ public class DBMSQLActiveQueries extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedInt">
 			<Name>BlockingSessionId</Name>
-			<Label>@DBMSQLMon:BlockingSPID</Label>
+			<Label>@DBMonitor:BlockingSPID</Label>
 			<ExtendedDataType>DBMSQLSPID</ExtendedDataType>
 			<ViewMethod>zero</ViewMethod>
 		</AxViewField>
@@ -231,7 +231,7 @@ public class DBMSQLActiveQueries extends common
 		<AxViewField xmlns=""
 			i:type="AxViewFieldComputedString">
 			<Name>lastWaitType</Name>
-			<Label>@DBMSQLMon:LastWaitType</Label>
+			<Label>@DBMonitor:LastWaitType</Label>
 			<ExtendedDataType>DBMWaitType</ExtendedDataType>
 			<ViewMethod>emptyStr</ViewMethod>
 			<StringSize>60</StringSize>

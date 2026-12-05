@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMLongQueriesCleanup</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Batch-capable cleanup job that deletes <c>DBMLongQueries</c> records whose <c>EventTimestamp</c> is older than N days.
+/// </summary>
+public class DBMLongQueriesCleanup extends RunBaseBatch implements BatchRetryable
+{
+    DialogField dialogHistoryLimit;
+
+    int historyLimit;
+    #define.CurrentVersion(1)
+    #localmacro.CurrentList
+        historyLimit
+    #endmacro
+
+    #OCCRetryCount
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>canRunInNewSession</Name>
+				<Source><![CDATA[
+
+    protected boolean canRunInNewSession()
+    {
+        return false;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>canGoBatch</Name>
+				<Source><![CDATA[
+
+    public boolean canGoBatch()
+    {
+        return true;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isRetryable</Name>
+				<Source><![CDATA[
+
+    public final boolean isRetryable()
+    {
+        return true;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+
+    protected void new()
+    {
+        super();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>deleteLongQueries</Name>
+				<Source><![CDATA[
+
+    private void deleteLongQueries()
+    {
+        DBMLongQueries longQueries;
+        longQueries.queryTimeout(1, true);
+        longQueries.skipAosValidation(true);
+        longQueries.skipDataMethods(true);
+        longQueries.skipEvents(true);
+        longQueries.skipDatabaseLog(true);
+        longQueries.skipDeleteActions(true);
+
+        utcdatetime keepFrom = DateTimeUtil::addDays(DateTimeUtil::utcNow(), -historyLimit);
+        delete_from longQueries
+            where longQueries.Processed == NoYes::Yes
+               && longQueries.EventTimestamp < keepFrom;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>dialog</Name>
+				<Source><![CDATA[
+
+    public Object dialog()
+    {
+        DialogRunbase dlg = super();
+
+        dialogHistoryLimit = dlg.addField(extendedTypeStr(Days), "@SYS69354", "@DBMonitor:NumberOfDaysToKeep");
+        dialogHistoryLimit.value(historyLimit);
+
+        return dlg;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>getFromDialog</Name>
+				<Source><![CDATA[
+
+    public boolean getFromDialog()
+    {
+        historyLimit = dialogHistoryLimit.value();
+
+        if (historyLimit < 0)
+        {
+            error("@SYS98150");
+            return false;
+        }
+
+        return super();
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>initParmDefault</Name>
+				<Source><![CDATA[
+
+    void initParmDefault()
+    {
+        historyLimit = 5;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>pack</Name>
+				<Source><![CDATA[
+
+    public container pack()
+    {
+        return [#CurrentVersion, #CurrentList];
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>run</Name>
+				<Source><![CDATA[
+
+    public void run()
+    {
+        #OCCRetryCount
+        try
+        {
+            ttsbegin;
+            this.deleteLongQueries();
+            ttscommit;
+        }
+        #StandardRetryCatchBlock
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>runsImpersonated</Name>
+				<Source><![CDATA[
+
+    public boolean runsImpersonated()
+    {
+        return true;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>unpack</Name>
+				<Source><![CDATA[
+
+    public boolean unpack(container _packedClass)
+    {
+        Integer version = RunBase::getVersion(_packedClass);
+
+        switch (version)
+        {
+            case #CurrentVersion:
+                [version, #CurrentList] = _packedClass;
+                break;
+
+            default:
+                return false;
+        }
+
+        return true;
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>description</Name>
+				<Source><![CDATA[
+
+    static ClassDescription description()
+    {
+        return "@DBMonitor:CleanupLongQueries";
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>main</Name>
+				<Source><![CDATA[
+
+    static void main(Args _args)
+    {
+        DBMLongQueriesCleanup cleanup = new DBMLongQueriesCleanup();
+        cleanup.batchInfo().parmBatchExecute(NoYes::Yes);
+
+        if (cleanup.prompt())
+        {
+            cleanup.runOperation();
+        }
+    }
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsMaxReservedThreads</Name>
-	<Label>@DBMSQLStats:MaxReservedThreads</Label>
-	<HelpText>@DBMSQLStats:MaxReservedThreadsHelp</HelpText>
+	<Label>@DBMonitor:MaxReservedThreads</Label>
+	<HelpText>@DBMonitor:MaxReservedThreadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

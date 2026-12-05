@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsAvgLogicalWrites</Name>
-	<Label>@DBMSQLStats:DBMSQLStatsAvgLogicalWrites</Label>
-	<HelpText>@DBMSQLStats:DBMSQLStatsAvgLogicalWritesHelp</HelpText>
+	<Label>@DBMonitor:DBMSQLStatsAvgLogicalWrites</Label>
+	<HelpText>@DBMonitor:DBMSQLStatsAvgLogicalWritesHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

@@ -2,8 +2,8 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt64">
 	<Name>DBMSQLStatsTotalUsedThreads</Name>
-	<Label>@DBMSQLStats:TotalUsedThreads</Label>
-	<HelpText>@DBMSQLStats:TotalUsedThreadsHelp</HelpText>
+	<Label>@DBMonitor:TotalUsedThreads</Label>
+	<HelpText>@DBMonitor:TotalUsedThreadsHelp</HelpText>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />

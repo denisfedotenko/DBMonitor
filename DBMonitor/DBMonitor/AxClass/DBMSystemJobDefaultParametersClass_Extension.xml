@@ -4,16 +4,15 @@
 	<SourceCode>
 		<Declaration><![CDATA[
 /// <summary>
-/// Extension class for the standard class SystemJobDefaultParameters
+/// Extension class for the standard class SystemJobDefaultParameters (obsolete - use DBMParameter).
 /// </summary>
-
+[SysObsolete('Use DBMParameter instead.', false, 19\11\2026)]
 [ExtensionOf(classStr(SystemJobDefaultParameters))]
 public final class DBMSystemJobDefaultParametersClass_Extension
 {
     public static const int DBMMinMonitoringFreq = 15;
     public static const int DBMMinReScanFreq = 5;
 }
-
 ]]></Declaration>
 		<Methods />
 	</SourceCode>

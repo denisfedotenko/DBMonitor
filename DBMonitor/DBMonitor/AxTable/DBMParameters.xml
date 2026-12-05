@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>DBMParameters</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Parameters table for the Database Monitor module.
+/// </summary>
+public class DBMParameters extends common
+{
+
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds a record in the <c>DBMParameters</c> table and ensures default values are populated.
+    /// </summary>
+    /// <param name="_forUpdate">
+    /// A Boolean value that indicates whether to read the record for update; optional.
+    /// </param>
+    /// <returns>
+    /// A record in the <c>DBMParameters</c> table.
+    /// </returns>
+    public static DBMParameters find(boolean _forUpdate = false)
+    {
+        DBMParameters dbmParameters;
+
+        dbmParameters.selectForUpdate(_forUpdate);
+
+        select firstonly dbmParameters
+            where dbmParameters.Key == 0;
+
+        if (!dbmParameters && !dbmParameters.isTmp())
+        {
+            Company::createParameter(dbmParameters);
+        }
+        else if (dbmParameters.RecId && !dbmParameters.isTmp())
+        {
+            if (dbmParameters.applyDefaultValues())
+            {
+                ttsbegin;
+                if (_forUpdate)
+                {
+                    dbmParameters.update();
+                }
+                else
+                {
+                    DBMParameters updateParameters;
+                    select firstonly forupdate updateParameters
+                        where updateParameters.RecId == dbmParameters.RecId;
+                    if (updateParameters.RecId && updateParameters.applyDefaultValues())
+                    {
+                        updateParameters.update();
+                        dbmParameters.data(updateParameters);
+                    }
+                }
+                ttscommit;
+            }
+        }
+
+        return dbmParameters;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>exist</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Determines whether the default <c>DBMParameters</c> record exists.
+    /// </summary>
+    /// <returns>
+    /// true if the record exists; otherwise, false.
+    /// </returns>
+    public static boolean exist()
+    {
+        return (select firstonly RecId from DBMParameters
+                    where DBMParameters.Key == 0).RecId != 0;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>initValue</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Initializes default values for the parameter record.
+    /// </summary>
+    public void initValue()
+    {
+        super();
+        this.applyDefaultValues();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Prevents deletion of the parameter record.
+    /// </summary>
+    public void delete()
+    {
+        throw error("@SYS23721");
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>validateWrite</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Validates the parameter values before saving.
+    /// </summary>
+    /// <returns>
+    /// true if validation succeeds; otherwise, false.
+    /// </returns>
+    public boolean validateWrite()
+    {
+        const int MinMonitoringFreq = 15;
+        const int MinReScanFreq = 5;
+        const int MinTracingDuration = 1;
+        const int MaxTracingDurationLimit = 3600*12;
+        const int MinTraceUpdateFreq = 3;
+        const int MaxTraceUpdateFreq = 180;
+
+        boolean ret = super();
+
+        if (this.LockMonMonitorFreq < MinMonitoringFreq)
+        {
+            Message::Add(MessageSeverity::Warning, strFmt("@DBMonitor:MinMonitorFreq", MinMonitoringFreq));
+            this.LockMonMonitorFreq = MinMonitoringFreq;
+            return false;
+        }
+        if (this.LockMonReScanFreq < MinReScanFreq)
+        {
+            Message::Add(MessageSeverity::Warning, strFmt("@DBMonitor:MinScanFreq", MinReScanFreq));
+            this.LockMonReScanFreq = MinReScanFreq;
+            return false;
+        }
+        if (this.MaxTracingDuration < MinTracingDuration || this.MaxTracingDuration > MaxTracingDurationLimit)
+        {
+            ret = checkFailed(strFmt("@DBMonitor:MaxTracingDurationRangeError", MinTracingDuration, MaxTracingDurationLimit));
+        }
+        if (this.TraceUpdateFrequency < MinTraceUpdateFreq || this.TraceUpdateFrequency > MaxTraceUpdateFreq)
+        {
+            ret = checkFailed(strFmt("@DBMonitor:TraceUpdateFrequencyRangeError", MinTraceUpdateFreq, MaxTraceUpdateFreq));
+        }
+        if (this.DefaultQueryExecTimeThreshold < 0)
+        {
+            ret = checkFailed("@DBMonitor:DefaultQueryExecTimeThresholdError");
+        }
+        if (this.RingBufferMaxMemoryKb <= 0 || this.EventSessionMaxMemoryKb <= 0)
+        {
+            ret = checkFailed("@DBMonitor:MemoryBufferSizeError");
+        }
+
+        return ret;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>applyDefaultValues</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Populates any empty parameter fields with their default values.
+    /// </summary>
+    /// <returns>
+    /// true if any field value was populated; otherwise, false.
+    /// </returns>
+    private boolean applyDefaultValues()
+    {
+        boolean updated = false;
+
+        if (!this.LockMonMonitorFreq)
+        {
+            this.LockMonMonitorFreq = 30;
+            updated = true;
+        }
+        if (!this.LockMonReScanFreq)
+        {
+            this.LockMonReScanFreq = 10;
+            updated = true;
+        }
+        if (!this.DBResArchivalUnit)
+        {
+            this.DBResArchivalUnit = 15;
+            updated = true;
+        }
+        if (!this.DBResDaysToKeep)
+        {
+            this.DBResDaysToKeep = 7;
+            updated = true;
+        }
+        if (!this.DBResDaysToKeepInArchive)
+        {
+            this.DBResDaysToKeepInArchive = 183;
+            updated = true;
+        }
+        if (!this.MaxTracingDuration)
+        {
+            this.MaxTracingDuration = 1200;
+            updated = true;
+        }
+        if (!this.TraceUpdateFrequency)
+        {
+            this.TraceUpdateFrequency = 15;
+            updated = true;
+        }
+        if (!this.DefaultQueryExecTimeThreshold)
+        {
+            this.DefaultQueryExecTimeThreshold = 1000;
+            updated = true;
+        }
+        if (!this.RingBufferMaxMemoryKb)
+        {
+            this.RingBufferMaxMemoryKb = 25600;
+            updated = true;
+        }
+        if (!this.EventSessionMaxMemoryKb)
+        {
+            this.EventSessionMaxMemoryKb = 4096;
+            updated = true;
+        }
+
+        return updated;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<Label>@DBMonitor:DBMParameters</Label>
+	<TableGroup>Parameter</TableGroup>
+	<CacheLookup>EntireTable</CacheLookup>
+	<ClusteredIndex>Key</ClusteredIndex>
+	<Modules>SystemAdministration</Modules>
+	<PrimaryIndex>Key</PrimaryIndex>
+	<ReplacementKey>Key</ReplacementKey>
+	<SaveDataPerCompany>No</SaveDataPerCompany>
+	<TableContents>BaseDefaultData</TableContents>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>Key</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>Key</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>DBMLockMonitor</Name>
+			<Label>@DBMonitor:LockMonitor</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>ActivateLockMonitor</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>LockMonMonitorFreq</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>LockMonReScanFreq</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>DBMDBResMonitor</Name>
+			<Label>@DBMonitor:DBResourceUsageMonitor</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>ActivateDBResourceMonitor</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DBResArchivalUnit</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DBResDaysToKeep</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DBResDaysToKeepInArchive</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>SlowQueryProfiler</Name>
+			<Label>@DBMonitor:SlowQueryProfiler</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>MaxTracingDuration</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>TraceUpdateFrequency</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DefaultQueryExecTimeThreshold</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RingBufferMaxMemoryKb</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>EventSessionMaxMemoryKb</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>Key</Name>
+			<AllowEdit>No</AllowEdit>
+			<AllowEditOnCreate>No</AllowEditOnCreate>
+			<ExtendedDataType>ParametersKey</ExtendedDataType>
+			<Visible>No</Visible>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>ActivateLockMonitor</Name>
+			<Label>@DBMonitor:ActivateLockMonitorLabel</Label>
+			<EnumType>NoYes</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LockMonMonitorFreq</Name>
+			<ExtendedDataType>DBMScanFrequency</ExtendedDataType>
+			<Label>@DBMonitor:MonitoringFreqLabel</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LockMonReScanFreq</Name>
+			<ExtendedDataType>DBMScanFrequency</ExtendedDataType>
+			<Label>@DBMonitor:LockRescanFreqLabel</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>ActivateDBResourceMonitor</Name>
+			<Label>@DBMonitor:ActivateDBResourceMon</Label>
+			<EnumType>NoYes</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>DBResDaysToKeep</Name>
+			<ExtendedDataType>Days</ExtendedDataType>
+			<Label>@DBMonitor:Numberdaystokeep</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>DBResDaysToKeepInArchive</Name>
+			<ExtendedDataType>Days</ExtendedDataType>
+			<Label>@DBMonitor:NumerDaysInArchive</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>DBResArchivalUnit</Name>
+			<ExtendedDataType>Minutes</ExtendedDataType>
+			<Label>@DBMonitor:ArchiveUnit</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>MaxTracingDuration</Name>
+			<ExtendedDataType>DBMSQLProfilerMaxDuration</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>TraceUpdateFrequency</Name>
+			<ExtendedDataType>DBMSQLProfilerUpdateFreq</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>DefaultQueryExecTimeThreshold</Name>
+			<ExtendedDataType>DBMSQLProfilerExecTimeThreshold</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>RingBufferMaxMemoryKb</Name>
+			<ExtendedDataType>DBMSQLProfilerRingBufferMemKb</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>EventSessionMaxMemoryKb</Name>
+			<ExtendedDataType>DBMSQLProfilerSessionMemKb</ExtendedDataType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>Key</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>Key</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>
