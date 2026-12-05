@@ -41,6 +41,11 @@
 						<MenuItemName>DBMSQLQueryStatsForm</MenuItemName>
 					</AxMenuElement>
 					<AxMenuElement xmlns=""
+						i:type="AxMenuElementMenuItem">
+						<Name>DBMLongQueries</Name>
+						<MenuItemName>DBMLongQueries</MenuItemName>
+					</AxMenuElement>
+					<AxMenuElement xmlns=""
 						i:type="AxMenuElementSubMenu">
 						<Name>QueryStore</Name>
 						<Label>@DBMonitor:QueryStore</Label>
@@ -71,11 +76,6 @@
 								<MenuItemName>DBMSQLQueryStoreQueryHintLog</MenuItemName>
 							</AxMenuElement>
 						</Elements>
-					</AxMenuElement>
-					<AxMenuElement xmlns=""
-						i:type="AxMenuElementMenuItem">
-						<Name>DBMLongQueries</Name>
-						<MenuItemName>DBMLongQueries</MenuItemName>
 					</AxMenuElement>
 					<AxMenuElement xmlns=""
 						i:type="AxMenuElementSubMenu">

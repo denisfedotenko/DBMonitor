@@ -8,13 +8,13 @@
 /// </summary>
 public class DBMParameters extends common
 {
+
 }
 ]]></Declaration>
 		<Methods>
 			<Method>
 				<Name>find</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Finds a record in the <c>DBMParameters</c> table and ensures default values are populated.
     /// </summary>
@@ -63,12 +63,12 @@ public class DBMParameters extends common
 
         return dbmParameters;
     }
+
 ]]></Source>
 			</Method>
 			<Method>
 				<Name>exist</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Determines whether the default <c>DBMParameters</c> record exists.
     /// </summary>
@@ -80,12 +80,12 @@ public class DBMParameters extends common
         return (select firstonly RecId from DBMParameters
                     where DBMParameters.Key == 0).RecId != 0;
     }
+
 ]]></Source>
 			</Method>
 			<Method>
 				<Name>initValue</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Initializes default values for the parameter record.
     /// </summary>
@@ -94,12 +94,12 @@ public class DBMParameters extends common
         super();
         this.applyDefaultValues();
     }
+
 ]]></Source>
 			</Method>
 			<Method>
 				<Name>delete</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Prevents deletion of the parameter record.
     /// </summary>
@@ -107,12 +107,12 @@ public class DBMParameters extends common
     {
         throw error("@SYS23721");
     }
+
 ]]></Source>
 			</Method>
 			<Method>
 				<Name>validateWrite</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Validates the parameter values before saving.
     /// </summary>
@@ -124,7 +124,7 @@ public class DBMParameters extends common
         const int MinMonitoringFreq = 15;
         const int MinReScanFreq = 5;
         const int MinTracingDuration = 1;
-        const int MaxTracingDurationLimit = 3600;
+        const int MaxTracingDurationLimit = 3600*12;
         const int MinTraceUpdateFreq = 3;
         const int MaxTraceUpdateFreq = 180;
 
@@ -161,12 +161,12 @@ public class DBMParameters extends common
 
         return ret;
     }
+
 ]]></Source>
 			</Method>
 			<Method>
 				<Name>applyDefaultValues</Name>
 				<Source><![CDATA[
-
     /// <summary>
     /// Populates any empty parameter fields with their default values.
     /// </summary>
@@ -230,6 +230,7 @@ public class DBMParameters extends common
 
         return updated;
     }
+
 ]]></Source>
 			</Method>
 		</Methods>

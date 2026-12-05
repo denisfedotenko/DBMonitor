@@ -65,6 +65,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
     private void enablePlanButtons()
     {
         unforcePlan.enabled(DBMSQLQueryStorePlanExt.IsForcedPlan);
+        forcePlan.enabled(!DBMSQLQueryStorePlanExt.IsForcedPlan);
     }
 
 ]]></Source>
@@ -75,6 +76,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
     private void enableQueryButtons()
     {
         disableAPRC.enabled(DBMSQLQueryStoreExt.isEnabledForAPRC);
+        enableAPRC.enabled(!DBMSQLQueryStoreExt.isEnabledForAPRC);
     }
 
 ]]></Source>
