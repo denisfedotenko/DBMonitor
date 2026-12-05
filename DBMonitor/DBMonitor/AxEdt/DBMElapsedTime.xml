@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtInt">
 	<Name>DBMElapsedTime</Name>
-	<Label>@DBMonitor:TotalElapsedTime</Label>
+	<Label>@DBMonitor:ElapsedTimeMs</Label>
 	<ArrayElements />
 	<Relations />
 	<TableReferences />
