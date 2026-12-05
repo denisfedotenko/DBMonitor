@@ -142,8 +142,9 @@ public class DBMSQLQueryStoreQuery extends FormRun
 			<Method>
 				<Name>init</Name>
 				<Source><![CDATA[
+
     /// <summary>
-    ///
+    /// Initializes the form and subscribes to data source query execution events.
     /// </summary>
     public void init()
     {
@@ -163,18 +164,22 @@ public class DBMSQLQueryStoreQuery extends FormRun
                 {
                     throw error("@DBMonitor:NoQueryStoreForQuery");
                 }
-                    
+
             }
         }
         super();
-		ShowSummaries.value(NoYes::No);
-		element.setSummaryFieldsVisible(false);
+        ShowSummaries.value(NoYes::No);
+        element.setSummaryFieldsVisible(false);
         if (isPlanCacheBased)
         {
             filterGroup.enabled(false);
         }
-    }
 
+        DBMSQLQueryStoreExt_ds.OnQueryExecuting += eventhandler(this.onQueryStoreExtQueryExecuting);
+        DBMSQLQueryStorePlanExt_ds.OnQueryExecuting += eventhandler(this.onQueryStorePlanExtQueryExecuting);
+        this.updateDateFilterDataSources(DBMSQLQueryStoreExt_ds.query());
+        this.updateDateFilterDataSources(DBMSQLQueryStorePlanExt_ds.query());
+    }
 ]]></Source>
 			</Method>
 			<Method>
@@ -231,6 +236,82 @@ public class DBMSQLQueryStoreQuery extends FormRun
         }
     }
 
+]]></Source>
+			</Method>
+			<Method>
+				<Name>hasDateFilter</Name>
+				<Source><![CDATA[
+
+    private boolean hasDateFilter()
+    {
+        return !isPlanCacheBased
+            && (filterFrom.dateTimeValue() || filterTo.dateTimeValue());
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>updateDateFilterDataSources</Name>
+				<Source><![CDATA[
+
+    private void updateDateFilterDataSources(Query _query)
+    {
+        if (!_query)
+        {
+            return;
+        }
+
+        boolean enableIntervalViews = this.hasDateFilter();
+
+        QueryBuildDataSource qbdsPlan = _query.dataSourceTable(tableNum(DBMSQLQueryStorePlan));
+        if (qbdsPlan)
+        {
+            qbdsPlan.enabled(enableIntervalViews);
+        }
+
+        QueryBuildDataSource qbdsRuntimeStats = _query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats));
+        if (qbdsRuntimeStats)
+        {
+            qbdsRuntimeStats.enabled(enableIntervalViews);
+        }
+
+        QueryBuildDataSource qbdsInterval = _query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval));
+        if (qbdsInterval)
+        {
+            qbdsInterval.enabled(enableIntervalViews);
+        }
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onQueryStoreExtQueryExecuting</Name>
+				<Source><![CDATA[
+
+    public void onQueryStoreExtQueryExecuting(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        this.updateDateFilterDataSources(_sender.query());
+    }
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onQueryStorePlanExtQueryExecuting</Name>
+				<Source><![CDATA[
+
+    public void onQueryStorePlanExtQueryExecuting(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        this.updateDateFilterDataSources(_sender.query());
+
+        if (!this.hasDateFilter())
+        {
+            if (qbrPlanStart)
+            {
+                qbrPlanStart.value(SysQuery::valueUnlimited());
+            }
+            if (qbrPlanEnd)
+            {
+                qbrPlanEnd.value(SysQuery::valueUnlimited());
+            }
+        }
+    }
 ]]></Source>
 			</Method>
 		</Methods>
