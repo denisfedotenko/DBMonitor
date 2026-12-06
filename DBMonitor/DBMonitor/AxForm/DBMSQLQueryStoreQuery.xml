@@ -144,7 +144,7 @@ public class DBMSQLQueryStoreQuery extends FormRun
 				<Source><![CDATA[
 
     /// <summary>
-    /// Initializes the form and subscribes to data source query execution events.
+    /// Initializes the form and default filter controls.
     /// </summary>
     public void init()
     {
@@ -170,15 +170,11 @@ public class DBMSQLQueryStoreQuery extends FormRun
         super();
         ShowSummaries.value(NoYes::No);
         element.setSummaryFieldsVisible(false);
+        TopSelectionComboBox.selection(DBMSQLQueryStatsTopEnum::Top100);
         if (isPlanCacheBased)
         {
             filterGroup.enabled(false);
         }
-
-        DBMSQLQueryStoreExt_ds.OnQueryExecuting += eventhandler(this.onQueryStoreExtQueryExecuting);
-        DBMSQLQueryStorePlanExt_ds.OnQueryExecuting += eventhandler(this.onQueryStorePlanExtQueryExecuting);
-        this.updateDateFilterDataSources(DBMSQLQueryStoreExt_ds.query());
-        this.updateDateFilterDataSources(DBMSQLQueryStorePlanExt_ds.query());
     }
 ]]></Source>
 			</Method>
@@ -282,38 +278,6 @@ public class DBMSQLQueryStoreQuery extends FormRun
     }
 ]]></Source>
 			</Method>
-			<Method>
-				<Name>onQueryStoreExtQueryExecuting</Name>
-				<Source><![CDATA[
-
-    public void onQueryStoreExtQueryExecuting(FormDataSource _sender, FormDataSourceEventArgs _e)
-    {
-        this.updateDateFilterDataSources(_sender.query());
-    }
-]]></Source>
-			</Method>
-			<Method>
-				<Name>onQueryStorePlanExtQueryExecuting</Name>
-				<Source><![CDATA[
-
-    public void onQueryStorePlanExtQueryExecuting(FormDataSource _sender, FormDataSourceEventArgs _e)
-    {
-        this.updateDateFilterDataSources(_sender.query());
-
-        if (!this.hasDateFilter())
-        {
-            if (qbrPlanStart)
-            {
-                qbrPlanStart.value(SysQuery::valueUnlimited());
-            }
-            if (qbrPlanEnd)
-            {
-                qbrPlanEnd.value(SysQuery::valueUnlimited());
-            }
-        }
-    }
-]]></Source>
-			</Method>
 		</Methods>
 		<DataSources xmlns="">
 			<DataSource>
@@ -385,6 +349,29 @@ public class DBMSQLQueryStoreQuery extends FormRun
                 qbrQueryId.value(queryIdRange);
             }
 
+            element.updateDateFilterDataSources(query);
+
+            // Reset top-N row limits before applying the selected limit
+            query.firstOnly10(false);
+            query.firstOnly100(false);
+            query.firstOnly1000(false);
+
+            if (!isPlanCacheBased)
+            {
+                switch (TopSelectionComboBox.selection())
+                {
+                    case DBMSQLQueryStatsTopEnum::Top10:
+                        query.firstOnly10(true);
+                        break;
+                    case DBMSQLQueryStatsTopEnum::Top100:
+                        query.firstOnly100(true);
+                        break;
+                    case DBMSQLQueryStatsTopEnum::Top1000:
+                        query.firstOnly1000(true);
+                        break;
+                }
+            }
+
             super();
         }
 
@@ -417,15 +404,13 @@ public class DBMSQLQueryStoreQuery extends FormRun
             qbrQueryEnd =  qbdsRuntimeStatsInterval.addRange(fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, endTime));
             if (isPlanCacheBased)
             {
-                Query query = this.query();
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
                 qbrQueryId.value(queryIdRange);
             }
             else
             {
                 qbrQueryId.value(SysQuery::valueUnlimited());
             }
+            element.updateDateFilterDataSources(this.query());
         }
 
 ]]></Source>
@@ -523,13 +508,11 @@ public class DBMSQLQueryStoreQuery extends FormRun
             qbrPlanEnd =  qbdsRuntimeStatsInterval.addRange(fieldNum(DBMSQLQueryStoreRuntimeStatsInterval, endTime));
             if (isPlanCacheBased)
             {
-                Query query  = this.query();
                 Range queryPlanIdRange;
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStats)).enabled(false);
-                query.dataSourceTable(tableNum(DBMSQLQueryStoreRuntimeStatsInterval)).enabled(false);
                 queryPlanIdRange = DBMSQLUtils::setToRange(DBMSQLUtils::QueryPlanHashToQueryPlanIds(DBMSQLQueryStoreExt.queryId, queryPlanHash));
                 qbrQueryPlanId.value(queryPlanIdRange);
             }
+            element.updateDateFilterDataSources(this.query());
 
         }
 
@@ -568,7 +551,19 @@ public class DBMSQLQueryStoreQuery extends FormRun
                             break;
                     }
                 }
+                else
+                {
+                    if (qbrPlanStart)
+                    {
+                        qbrPlanStart.value(SysQuery::valueUnlimited());
+                    }
+                    if (qbrPlanEnd)
+                    {
+                        qbrPlanEnd.value(SysQuery::valueUnlimited());
+                    }
+                }
             }
+            element.updateDateFilterDataSources(query);
             super();
 
 
@@ -689,6 +684,28 @@ public class DBMSQLQueryStoreQuery extends FormRun
         {
             boolean ret = super();
             DBMSQLQueryStoreExt_ds.executeQuery();
+            return ret;
+        }
+
+]]></Source>
+					</Method>
+				</Methods>
+			</Control>
+			<Control>
+				<Name>TopSelectionComboBox</Name>
+				<Type>ComboBox</Type>
+				<Methods>
+					<Method>
+						<Name>modified</Name>
+						<Source><![CDATA[
+        public boolean modified()
+        {
+            boolean ret;
+
+            ret = super();
+
+            DBMSQLQueryStoreExt_ds.executeQuery();
+
             return ret;
         }
 
@@ -1251,6 +1268,16 @@ public class DBMSQLQueryStoreQuery extends FormRun
 						<FormControlExtension
 							i:nil="true" />
 						<Label>@DBMonitor:ShowSummaries</Label>
+					</AxFormControl>
+					<AxFormControl xmlns=""
+						i:type="AxFormComboBoxControl">
+						<Name>TopSelectionComboBox</Name>
+						<AutoDeclaration>Yes</AutoDeclaration>
+						<Type>ComboBox</Type>
+						<FormControlExtension
+							i:nil="true" />
+						<EnumType>DBMSQLQueryStatsTopEnum</EnumType>
+						<Items />
 					</AxFormControl>
 				</Controls>
 				<ArrangeMethod>HorizontalLeft</ArrangeMethod>
